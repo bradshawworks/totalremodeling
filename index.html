@@ -77,35 +77,59 @@
             box-shadow: 0 10px 25px -5px rgba(220, 38, 38, 0.3);
         }
 
-        /* Range Slider Custom Styling */
-        input[type="range"] {
-            -webkit-appearance: none;
-            appearance: none;
-            background: #E2E8F0;
-            border-radius: 8px;
-            height: 8px;
+        /* Scroll Reveal Fade-In Animations */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            height: 24px;
-            width: 24px;
-            border-radius: 50%;
-            background: #DC2626;
-            cursor: pointer;
-            box-shadow: 0 2px 10px rgba(220, 38, 38, 0.4);
-            transition: transform 0.15s ease-in-out;
+        .reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        input[type="range"]::-webkit-slider-thumb:hover {
-            transform: scale(1.15);
+        /* Ray / Arrow Section Divider */
+        .ray-divider {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            margin-top: -1px;
         }
 
-        /* Typography Gradient */
-        .gradient-text-dark {
-            background: linear-gradient(135deg, #111315 30%, #DC2626 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .ray-divider svg {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: 44px;
+        }
+
+        /* Left-to-Right Continuous Scrolling Reviews Marquee */
+        @keyframes scrollLeftToRight {
+            0% {
+                transform: translateX(-50%);
+            }
+            100% {
+                transform: translateX(0%);
+            }
+        }
+
+        .reviews-marquee-wrapper {
+            overflow: hidden;
+            width: 100%;
+            mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+        }
+
+        .reviews-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: scrollLeftToRight 48s linear infinite;
+        }
+
+        .reviews-marquee-track:hover {
+            animation-play-state: paused;
         }
     </style>
 </head>
@@ -128,13 +152,10 @@
 
                 <!-- Desktop Navigation Links -->
                 <nav class="hidden md:flex items-center gap-8 font-semibold text-sm">
-                    <a href="#about" class="text-brand-charcoal hover:text-brand-red transition-colors">About</a>
                     <a href="#services" class="text-brand-charcoal hover:text-brand-red transition-colors">Services</a>
                     <a href="#portfolio" class="text-brand-charcoal hover:text-brand-red transition-colors">Portfolio</a>
+                    <a href="#about" class="text-brand-charcoal hover:text-brand-red transition-colors">About</a>
                     <a href="#testimonials" class="text-brand-charcoal hover:text-brand-red transition-colors">Reviews</a>
-                    <!-- Temporarily Removing
-                    <a href="#faq" class="text-brand-charcoal hover:text-brand-red transition-colors">FAQ</a>
-                    -->
                 </nav>
 
                 <!-- Header Actions -->
@@ -157,13 +178,10 @@
 
         <!-- Mobile Menu Drawer -->
         <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-brand-border px-4 pt-4 pb-6 space-y-4 shadow-xl">
-            <a href="#about" class="block text-brand-charcoal font-semibold hover:text-brand-red py-1">About Us</a>
             <a href="#services" class="block text-brand-charcoal font-semibold hover:text-brand-red py-1">Services</a>
             <a href="#portfolio" class="block text-brand-charcoal font-semibold hover:text-brand-red py-1">Portfolio Showcase</a>
-            <a href="#testimonials" class="block text-brand-charcoal font-semibold hover:text-brand-red py-1">Testimonials</a>
-            <!-- Temporarily removing
-            <a href="#faq" class="block text-brand-charcoal font-semibold hover:text-brand-red py-1">FAQ</a>
-            -->
+            <a href="#about" class="block text-brand-charcoal font-semibold hover:text-brand-red py-1">About</a>
+            <a href="#testimonials" class="block text-brand-charcoal font-semibold hover:text-brand-red py-1">Reviews</a>
             <a href="#contact" class="block text-brand-charcoal font-semibold hover:text-brand-red py-1">Contact Us</a>
             <div class="pt-2 border-t border-brand-border flex flex-col gap-3">
                 <a href="tel:13342589975" class="text-sm font-bold text-brand-dark flex items-center gap-2">
@@ -177,13 +195,13 @@
     </header>
 
     <!-- HERO SECTION -->
-    <section class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-brand-lightBg">
+    <section class="relative min-h-screen flex items-center pt-24 pb-20 overflow-hidden bg-brand-lightBg">
         <!-- Hero Background Architectural Backdrop -->
         <div class="absolute inset-0 z-0 opacity-15">
             <img src="images/homebg.jpeg?auto=format&fit=crop&w=2000&q=80" 
                  alt="Home Backdrop" 
                  class="w-full h-full object-cover object-center"
-                 onerror="images/homebg.jpeg">
+                 onerror="this.src='images/homebg.jpeg'">
         </div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-8">
@@ -191,13 +209,11 @@
                 
                 <!-- Left Content -->
                 <div class="lg:col-span-7">
-                    <!-- Main Title -->
                     <h1 class="font-heading text-4xl sm:text-6xl font-black text-brand-dark leading-tight mb-6">
                         BUILDING YOUR <br>
                         <span class="text-brand-red">DREAM HOME</span> WITH PRECISION
                     </h1>
 
-                    <!-- Subtitle -->
                     <p class="text-lg text-brand-muted font-normal mb-8 leading-relaxed max-w-2xl">
                         From custom ground-up builds to total home transformations, we deliver high-end craftsmanship with transparent pricing and guaranteed delivery timelines.
                     </p>
@@ -231,24 +247,19 @@
                     </div>
                 </div>
 
-                <!-- Right Visual Card Showcase -->
+                <!-- Right Visual Card Showcase (Smaller border, centered badge, 2026 Custom Build, name "The Nelson Build") -->
                 <div class="lg:col-span-5 relative">
                     <div class="relative mx-auto max-w-md lg:max-w-none">
-                        <!-- Main Card Overlay -->
-                        <div class="relative rounded-3xl overflow-hidden light-card p-3 border border-brand-border">
+                        <div class="relative rounded-2xl overflow-hidden light-card p-2 border border-brand-border">
                             <img src="images/homebg.jpeg?auto=format&fit=crop&w=1000&q=80" 
                                  alt="Featured Build" 
-                                 class="w-full h-96 sm:h-[450px] object-cover rounded-2xl"
-                                 onerror="images/homebg.jpeg">
+                                 class="w-full h-80 sm:h-[380px] object-cover rounded-xl"
+                                 onerror="this.src='images/homebg.jpeg'">
                             
                             <!-- Floating Info Badge -->
-                            <div class="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-md p-5 rounded-2xl border border-brand-border shadow-lg">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="text-xs font-bold text-brand-red uppercase tracking-wider">Featured Project</span>
-                                    <span class="text-xs font-semibold text-gray-500"><i class="fa-solid fa-star text-brand-red"></i> 2026 Custom Build</span>
-                                </div>
-                                <h3 class="font-heading font-bold text-base text-brand-dark">The Nelson Build</h3>
-                                <p class="text-xs text-brand-muted mt-1">Custom Architecture & Interior Design</p>
+                            <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md py-3 px-4 rounded-xl border border-brand-border shadow-md text-center">
+                                <span class="text-[11px] font-bold text-brand-red uppercase tracking-wider block mb-0.5">2026 Custom Build</span>
+                                <h3 class="font-heading font-bold text-sm text-brand-dark">The Nelson Build</h3>
                             </div>
                         </div>
                     </div>
@@ -258,217 +269,208 @@
         </div>
     </section>
 
-    <!-- SERVICES SECTION -->
-    <section id="services" class="py-24 bg-white relative border-b border-brand-border">
+    <!-- RAY DIVIDER: HERO (#F8F9FA) -> SERVICES (#FFFFFF) -->
+    <div class="ray-divider bg-brand-lightBg" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+            <polygon points="0,48 720,4 1440,48" fill="#FFFFFF" />
+            <polyline points="0,46 720,2 1440,46" fill="none" stroke="#DC2626" stroke-width="2.5" />
+        </svg>
+    </div>
+
+    <!-- SERVICES SECTION (Shrunk cards with red drop shadows) -->
+    <section id="services" class="py-24 bg-white relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-item">
                 <span class="text-brand-red font-extrabold text-xs tracking-widest uppercase block mb-2">Our Core Expertise</span>
-                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark">Full-Service Construction & Renovation</h2>
-                <div class="w-16 h-1 bg-brand-red mx-auto mt-4 rounded-full"></div>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark">Construction & Renovation Services</h2>
+                <!-- Ray Accent Line -->
+                <div class="flex justify-center mt-4">
+                    <svg width="140" height="12" viewBox="0 0 140 12" fill="none">
+                        <path d="M0 10L70 2L140 10" stroke="#DC2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Service 1 -->
-                <div class="light-card light-card-hover p-8 rounded-2xl flex flex-col items-center text-center justify-center group">
-                    <div>
-                        <div class="w-14 h-14 bg-brand-redLight border border-brand-red/20 rounded-2xl flex items-center justify-center text-brand-red text-2xl mx-auto mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors duration-300">
-                            <i class="fa-solid fa-house-chimney-crack"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-xl text-brand-dark mb-3">Custom New Builds</h3>
-                        <p class="text-brand-muted text-sm leading-relaxed mb-6">
-                            Custom modern homes tailored to your exact floor plan, architectural preferences, and lifestyle needs.
-                        </p>
-                    </div>
-                    <a href="#contact" onclick="prefillService('Custom New Home Build')" class="text-brand-red text-sm font-bold flex items-center justify-center gap-2 group-hover:translate-x-1 transition-transform">
-                        <span>Request Plan</span> <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </a>
+                <div class="reveal-item light-card light-card-hover py-6 px-6 rounded-xl flex items-center justify-center text-center red-shadow" style="transition-delay: 0ms;">
+                    <h3 class="font-heading font-bold text-lg text-brand-dark">Custom New Builds</h3>
                 </div>
 
                 <!-- Service 2 -->
-                <div class="light-card light-card-hover p-8 rounded-2xl flex flex-col items-center text-center justify-center group">
-                    <div>
-                        <div class="w-14 h-14 bg-brand-redLight border border-brand-red/20 rounded-2xl flex items-center justify-center text-brand-red text-2xl mx-auto mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors duration-300">
-                            <i class="fa-solid fa-hammer"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-xl text-brand-dark mb-3">Full Home Remodeling</h3>
-                        <p class="text-brand-muted text-sm leading-relaxed mb-6">
-                            Complete structural overhauls, open-concept living room redesigns, siding replacements, and interior upgrades.
-                        </p>
-                    </div>
-                    <a href="#contact" onclick="prefillService('Full Home Remodeling')" class="text-brand-red text-sm font-bold flex items-center justify-center gap-2 group-hover:translate-x-1 transition-transform">
-                        <span>Inquire Remodel</span> <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </a>
+                <div class="reveal-item light-card light-card-hover py-6 px-6 rounded-xl flex items-center justify-center text-center red-shadow" style="transition-delay: 80ms;">
+                    <h3 class="font-heading font-bold text-lg text-brand-dark">Full Home Remodeling</h3>
                 </div>
 
                 <!-- Service 3 -->
-                <div class="light-card light-card-hover p-8 rounded-2xl flex flex-col items-center text-center justify-center group">
-                    <div>
-                        <div class="w-14 h-14 bg-brand-redLight border border-brand-red/20 rounded-2xl flex items-center justify-center text-brand-red text-2xl mx-auto mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors duration-300">
-                            <i class="fa-solid fa-kitchen-set"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-xl text-brand-dark mb-3">Kitchen & Bathrooms</h3>
-                        <p class="text-brand-muted text-sm leading-relaxed mb-6">
-                            Custom cabinetry, stone waterfall islands, luxury spa showers, custom lighting, and premium fixtures.
-                        </p>
-                    </div>
-                    <a href="#contact" onclick="prefillService('Kitchen & Bath Renovation')" class="text-brand-red text-sm font-bold flex items-center justify-center gap-2 group-hover:translate-x-1 transition-transform">
-                        <span>Inquire Design</span> <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </a>
+                <div class="reveal-item light-card light-card-hover py-6 px-6 rounded-xl flex items-center justify-center text-center red-shadow" style="transition-delay: 160ms;">
+                    <h3 class="font-heading font-bold text-lg text-brand-dark">Kitchen &amp; Bath</h3>
                 </div>
 
                 <!-- Service 4 -->
-                <div class="light-card light-card-hover p-8 rounded-2xl flex flex-col items-center text-center justify-center group">
-                    <div>
-                        <div class="w-14 h-14 bg-brand-redLight border border-brand-red/20 rounded-2xl flex items-center justify-center text-brand-red text-2xl mx-auto mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors duration-300">
-                            <i class="fa-solid fa-chart-line"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-xl text-brand-dark mb-3">Additions & ADUs</h3>
-                        <p class="text-brand-muted text-sm leading-relaxed mb-6">
-                            Seamless house extensions, second-story additions, detached accessory dwelling units, and garage conversions.
-                        </p>
-                    </div>
-                    <a href="#contact" onclick="prefillService('Room Addition / Commercial')" class="text-brand-red text-sm font-bold flex items-center justify-center gap-2 group-hover:translate-x-1 transition-transform">
-                        <span>Inquire Extension</span> <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </a>
+                <div class="reveal-item light-card light-card-hover py-6 px-6 rounded-xl flex items-center justify-center text-center red-shadow" style="transition-delay: 240ms;">
+                    <h3 class="font-heading font-bold text-lg text-brand-dark">All Roofing</h3>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="reveal-item light-card light-card-hover py-6 px-6 rounded-xl flex items-center justify-center text-center red-shadow" style="transition-delay: 320ms;">
+                    <h3 class="font-heading font-bold text-lg text-brand-dark">Drywall &amp; Tile</h3>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="reveal-item light-card light-card-hover py-6 px-6 rounded-xl flex items-center justify-center text-center red-shadow" style="transition-delay: 400ms;">
+                    <h3 class="font-heading font-bold text-lg text-brand-dark">Flooring</h3>
+                </div>
+
+                <!-- Service 7 (Full Width) -->
+                <div class="reveal-item sm:col-span-2 lg:col-span-3 light-card light-card-hover py-6 px-6 rounded-xl flex items-center justify-center text-center bg-brand-lightBg/60 red-shadow" style="transition-delay: 480ms;">
+                    <h3 class="font-heading font-bold text-lg text-brand-dark">And Everything In Between</h3>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- PORTFOLIO / FEATURED IMAGE SHOWCASE -->
+    <!-- RAY DIVIDER: SERVICES (#FFFFFF) -> PORTFOLIO (#F8F9FA) -->
+    <div class="ray-divider bg-white" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+            <polygon points="0,4 720,48 1440,4" fill="#F8F9FA" />
+            <polyline points="0,2 720,46 1440,2" fill="none" stroke="#DC2626" stroke-width="2.5" />
+        </svg>
+    </div>
+
+    <!-- PORTFOLIO / FEATURED IMAGE SHOWCASE (2 Columns, Minimal Gaps, No Subtext) -->
     <section id="portfolio" class="py-24 bg-brand-lightBg relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
-                <div>
-                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark">Featured Project Showcase</h2>
-                </div>
+            <div class="mb-12 reveal-item max-w-3xl">
+                <span class="text-brand-red font-extrabold text-xs tracking-widest uppercase block mb-2">Recent Work</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark">Featured Project Showcase</h2>
             </div>
 
-            <!-- Portfolio Image Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+            <!-- Two-Column Grid Showcase with Minimal Gaps (gap-3) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="portfolio-grid">
                 
                 <!-- Project Item 1 -->
-                <div class="portfolio-item new-builds group relative rounded-2xl overflow-hidden light-card cursor-pointer transition-all duration-500 hover:-translate-y-2"
-                     onclick="openLightbox('images/house1.jpeg?auto=format&fit=crop&w=1600&q=80', 'Modern Style Home', 'Custom Build • Wood & Stone Work')">
-                    <div class="aspect-w-16 aspect-h-12 h-72 w-full overflow-hidden">
-                        <img src="images/house1.jpeg?auto=format&fit=crop&w=800&q=80" 
+                <div class="reveal-item portfolio-item new-builds group relative rounded-2xl overflow-hidden light-card cursor-pointer"
+                     onclick="openLightbox('images/house1.jpeg?auto=format&fit=crop&w=1600&q=80', 'Modern Style Home', 'Custom New Build')">
+                    <div class="h-72 sm:h-80 w-full overflow-hidden relative">
+                        <img src="images/house1.jpeg?auto=format&fit=crop&w=1000&q=80" 
                              alt="Custom New Build" 
-                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                             onerror="images/house1.jpeg">
-                    </div>
-                    <div class="p-6 bg-white border-t border-brand-border flex justify-between items-center">
-                        <div>
-                            <span class="text-[11px] font-extrabold text-brand-red uppercase tracking-wider mb-1 block">New Build</span>
-                            <h3 class="font-heading font-bold text-lg text-brand-dark">Modern Style Home</h3>
-                            <p class="text-xs text-brand-muted mt-0.5">Custom Build • Wood & Stone Work</p>
-                        </div>
-                        <div class="w-10 h-10 rounded-xl bg-brand-lightBg group-hover:bg-brand-red group-hover:text-white flex items-center justify-center text-brand-dark transition-colors shrink-0">
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                             onerror="this.src='images/house1.jpeg'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 flex justify-between items-end">
+                            <div>
+                                <span class="text-[11px] font-extrabold text-brand-red uppercase tracking-wider mb-1 block">New Build</span>
+                                <h3 class="font-heading font-bold text-lg text-white">Modern Style Home</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-white/95 group-hover:bg-brand-red group-hover:text-white flex items-center justify-center text-brand-dark transition-colors shrink-0">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project Item 2 -->
-                <div class="portfolio-item remodels group relative rounded-2xl overflow-hidden light-card cursor-pointer transition-all duration-500 hover:-translate-y-2"
-                     onclick="openLightbox('images/kitchen.jpeg?auto=format&fit=crop&w=1600&q=80', 'Open Kitchen Layout', 'Custom Cabinets & Granite Countertops')">
-                    <div class="aspect-w-16 aspect-h-12 h-72 w-full overflow-hidden">
-                        <img src="images/kitchen.jpeg?auto=format&fit=crop&w=800&q=80" 
+                <div class="reveal-item portfolio-item remodels group relative rounded-2xl overflow-hidden light-card cursor-pointer"
+                     onclick="openLightbox('images/kitchen.jpeg?auto=format&fit=crop&w=1600&q=80', 'Open Kitchen Layout', 'Full Home Remodel')">
+                    <div class="h-72 sm:h-80 w-full overflow-hidden relative">
+                        <img src="images/kitchen.jpeg?auto=format&fit=crop&w=1000&q=80" 
                              alt="New Kitchen" 
-                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                             onerror="images/kitchen.jpeg">
-                    </div>
-                    <div class="p-6 bg-white border-t border-brand-border flex justify-between items-center">
-                        <div>
-                            <span class="text-[11px] font-extrabold text-brand-red uppercase tracking-wider mb-1 block">Remodel</span>
-                            <h3 class="font-heading font-bold text-lg text-brand-dark">Open Kitchen Layout</h3>
-                            <p class="text-xs text-brand-muted mt-0.5">Custom Cabinets & Granite Countertops</p>
-                        </div>
-                        <div class="w-10 h-10 rounded-xl bg-brand-lightBg group-hover:bg-brand-red group-hover:text-white flex items-center justify-center text-brand-dark transition-colors shrink-0">
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                             onerror="this.src='images/kitchen.jpeg'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 flex justify-between items-end">
+                            <div>
+                                <span class="text-[11px] font-extrabold text-brand-red uppercase tracking-wider mb-1 block">Remodel</span>
+                                <h3 class="font-heading font-bold text-lg text-white">Open Kitchen Layout</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-white/95 group-hover:bg-brand-red group-hover:text-white flex items-center justify-center text-brand-dark transition-colors shrink-0">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project Item 3 -->
-                <div class="portfolio-item kitchen-bath group relative rounded-2xl overflow-hidden light-card cursor-pointer transition-all duration-500 hover:-translate-y-2"
-                     onclick="openLightbox('images/greatroom.jpeg?auto=format&fit=crop&w=1600&q=80', 'Open Concept Great Room', 'Brick Fireplace & Modern Wood Beams')">
-                    <div class="aspect-w-16 aspect-h-12 h-72 w-full overflow-hidden">
-                        <img src="images/greatroom.jpeg?auto=format&fit=crop&w=800&q=80" 
+                <div class="reveal-item portfolio-item kitchen-bath group relative rounded-2xl overflow-hidden light-card cursor-pointer"
+                     onclick="openLightbox('images/greatroom.jpeg?auto=format&fit=crop&w=1600&q=80', 'Open Concept Great Room', 'Living Space')">
+                    <div class="h-72 sm:h-80 w-full overflow-hidden relative">
+                        <img src="images/greatroom.jpeg?auto=format&fit=crop&w=1000&q=80" 
                              alt="Great Room" 
-                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                             onerror="images/greatroom.jpeg">
-                    </div>
-                    <div class="p-6 bg-white border-t border-brand-border flex justify-between items-center">
-                        <div>
-                            <span class="text-[11px] font-extrabold text-brand-red uppercase tracking-wider mb-1 block">Living Space</span>
-                            <h3 class="font-heading font-bold text-lg text-brand-dark">Open Concept Great Room</h3>
-                            <p class="text-xs text-brand-muted mt-0.5">Brick Fireplace & Modern Wood Beams</p>
-                        </div>
-                        <div class="w-10 h-10 rounded-xl bg-brand-lightBg group-hover:bg-brand-red group-hover:text-white flex items-center justify-center text-brand-dark transition-colors shrink-0">
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                             onerror="this.src='images/greatroom.jpeg'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 flex justify-between items-end">
+                            <div>
+                                <span class="text-[11px] font-extrabold text-brand-red uppercase tracking-wider mb-1 block">Living Space</span>
+                                <h3 class="font-heading font-bold text-lg text-white">Open Concept Great Room</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-white/95 group-hover:bg-brand-red group-hover:text-white flex items-center justify-center text-brand-dark transition-colors shrink-0">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project Item 4 -->
-                <div class="portfolio-item new-builds group relative rounded-2xl overflow-hidden light-card cursor-pointer transition-all duration-500 hover:-translate-y-2"
-                     onclick="openLightbox('images/shower.jpeg?auto=format&fit=crop&w=1600&q=80', 'Custom Shower', 'Beautiful Tile & Pebble Flooring')">
-                    <div class="aspect-w-16 aspect-h-12 h-72 w-full overflow-hidden">
-                        <img src="images/shower.jpeg?auto=format&fit=crop&w=800&q=80" 
+                <div class="reveal-item portfolio-item new-builds group relative rounded-2xl overflow-hidden light-card cursor-pointer"
+                     onclick="openLightbox('images/shower.jpeg?auto=format&fit=crop&w=1600&q=80', 'Custom Shower Install', 'Bathroom')">
+                    <div class="h-72 sm:h-80 w-full overflow-hidden relative">
+                        <img src="images/shower.jpeg?auto=format&fit=crop&w=1000&q=80" 
                              alt="Tile Shower" 
-                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                             onerror="images/shower.jpeg">
-                    </div>
-                    <div class="p-6 bg-white border-t border-brand-border flex justify-between items-center">
-                        <div>
-                            <span class="text-[11px] font-extrabold text-brand-red uppercase tracking-wider mb-1 block">Bathroom</span>
-                            <h3 class="font-heading font-bold text-lg text-brand-dark">Custom Shower Install</h3>
-                            <p class="text-xs text-brand-muted mt-0.5">Beauitful Tile & Pebble Flooring</p>
-                        </div>
-                        <div class="w-10 h-10 rounded-xl bg-brand-lightBg group-hover:bg-brand-red group-hover:text-white flex items-center justify-center text-brand-dark transition-colors shrink-0">
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                             onerror="this.src='images/shower.jpeg'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 flex justify-between items-end">
+                            <div>
+                                <span class="text-[11px] font-extrabold text-brand-red uppercase tracking-wider mb-1 block">Bathroom</span>
+                                <h3 class="font-heading font-bold text-lg text-white">Custom Shower Install</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-white/95 group-hover:bg-brand-red group-hover:text-white flex items-center justify-center text-brand-dark transition-colors shrink-0">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project Item 5 -->
-                <div class="portfolio-item kitchen-bath group relative rounded-2xl overflow-hidden light-card cursor-pointer transition-all duration-500 hover:-translate-y-2"
-                     onclick="openLightbox('images/bath.jpeg?auto=format&fit=crop&w=1600&q=80', 'Primary Bathroom', 'Free-Standing Tub & Tile Shower')">
-                    <div class="aspect-w-16 aspect-h-12 h-72 w-full overflow-hidden">
-                        <img src="images/bath.jpeg?auto=format&fit=crop&w=800&q=80" 
+                <div class="reveal-item portfolio-item kitchen-bath group relative rounded-2xl overflow-hidden light-card cursor-pointer"
+                     onclick="openLightbox('images/bath.jpeg?auto=format&fit=crop&w=1600&q=80', 'Master Bath Suite', 'Bathroom')">
+                    <div class="h-72 sm:h-80 w-full overflow-hidden relative">
+                        <img src="images/bath.jpeg?auto=format&fit=crop&w=1000&q=80" 
                              alt="Luxury Bathroom" 
-                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                             onerror="images/bath.jpeg">
-                    </div>
-                    <div class="p-6 bg-white border-t border-brand-border flex justify-between items-center">
-                        <div>
-                            <span class="text-[11px] font-extrabold text-brand-red uppercase tracking-wider mb-1 block">Bathroom</span>
-                            <h3 class="font-heading font-bold text-lg text-brand-dark">Master Bath Suite</h3>
-                            <p class="text-xs text-brand-muted mt-0.5">Free-Standing Tub & Tile Shower</p>
-                        </div>
-                        <div class="w-10 h-10 rounded-xl bg-brand-lightBg group-hover:bg-brand-red group-hover:text-white flex items-center justify-center text-brand-dark transition-colors shrink-0">
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                             onerror="this.src='images/bath.jpeg'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 flex justify-between items-end">
+                            <div>
+                                <span class="text-[11px] font-extrabold text-brand-red uppercase tracking-wider mb-1 block">Bathroom</span>
+                                <h3 class="font-heading font-bold text-lg text-white">Master Bath Suite</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-white/95 group-hover:bg-brand-red group-hover:text-white flex items-center justify-center text-brand-dark transition-colors shrink-0">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project Item 6 -->
-                <div class="portfolio-item remodels group relative rounded-2xl overflow-hidden light-card cursor-pointer transition-all duration-500 hover:-translate-y-2"
-                     onclick="openLightbox('images/livingroom.jpeg?auto=format&fit=crop&w=1600&q=80', 'Spacious Living Room', 'Built-In Shelving & Entertainment Center')">
-                    <div class="aspect-w-16 aspect-h-12 h-72 w-full overflow-hidden">
-                        <img src="images/livingroom.jpeg?auto=format&fit=crop&w=800&q=80" 
+                <div class="reveal-item portfolio-item remodels group relative rounded-2xl overflow-hidden light-card cursor-pointer"
+                     onclick="openLightbox('images/livingroom.jpeg?auto=format&fit=crop&w=1600&q=80', 'Spacious Living Room', 'Living Space')">
+                    <div class="h-72 sm:h-80 w-full overflow-hidden relative">
+                        <img src="images/livingroom.jpeg?auto=format&fit=crop&w=1000&q=80" 
                              alt="Open Concept Living" 
-                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                             onerror="images/livingroom.jpeg">
-                    </div>
-                    <div class="p-6 bg-white border-t border-brand-border flex justify-between items-center">
-                        <div>
-                            <span class="text-[11px] font-extrabold text-brand-red uppercase tracking-wider mb-1 block">Living Space</span>
-                            <h3 class="font-heading font-bold text-lg text-brand-dark">Spacious Living Room</h3>
-                            <p class="text-xs text-brand-muted mt-0.5">Built-In Shelving & Entertainment Center</p>
-                        </div>
-                        <div class="w-10 h-10 rounded-xl bg-brand-lightBg group-hover:bg-brand-red group-hover:text-white flex items-center justify-center text-brand-dark transition-colors shrink-0">
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                             onerror="this.src='images/livingroom.jpeg'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 flex justify-between items-end">
+                            <div>
+                                <span class="text-[11px] font-extrabold text-brand-red uppercase tracking-wider mb-1 block">Living Space</span>
+                                <h3 class="font-heading font-bold text-lg text-white">Spacious Living Room</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-white/95 group-hover:bg-brand-red group-hover:text-white flex items-center justify-center text-brand-dark transition-colors shrink-0">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -498,62 +500,95 @@
         </div>
     </div>
 
-    <!-- STATS COUNTER & WHY CHOOSE US -->
+    <!-- RAY DIVIDER: PORTFOLIO (#F8F9FA) -> ABOUT (#FFFFFF) -->
+    <div class="ray-divider bg-brand-lightBg" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+            <polygon points="0,48 720,4 1440,48" fill="#FFFFFF" />
+            <polyline points="0,46 720,2 1440,46" fill="none" stroke="#DC2626" stroke-width="2.5" />
+        </svg>
+    </div>
+
+    <!-- ABOUT SECTION (Highlighting Owner Tony Wood & Mission) -->
     <section id="about" class="py-24 bg-white relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
                 
-                <!-- Left Text Column -->
-                <div>
-                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark leading-tight mb-6">Master Craftsmanship, Seamless Execution</h2>
-                    <p class="text-brand-muted leading-relaxed mb-6">
-                        Building or remodeling your dream property should be an exciting journey. We bring decades of master carpentry, architectural planning, and transparent project management directly to your build.
-                    </p>
-                    
-                    <div class="space-y-4 mb-8">
-                        <div class="flex items-start gap-4">
-                            <div class="w-8 h-8 rounded-lg bg-brand-redLight flex items-center justify-center text-brand-red shrink-0 mt-1">
-                                <i class="fa-solid fa-check text-sm"></i>
-                            </div>
+                <!-- Left Owner Photo Column -->
+                <div class="lg:col-span-5 reveal-item">
+                    <div class="relative rounded-3xl overflow-hidden light-card p-3 border border-brand-border shadow-xl">
+                        <img src="images/tony.jpg" 
+                             alt="Tony Wood - Owner of Total Remodeling" 
+                             class="w-full h-[460px] sm:h-[520px] object-cover object-top rounded-2xl"
+                             onerror="this.src='tony.jpg'">
+                        <div class="mt-3 px-3 py-2 flex items-center justify-between">
                             <div>
-                                <h4 class="font-bold text-brand-dark text-base">Guaranteed Cost & Timeline</h4>
-                                <p class="text-xs text-brand-muted">No surprise change-orders or unexpected delay markups.</p>
+                                <h3 class="font-heading font-bold text-lg text-brand-dark">Tony Wood</h3>
+                                <p class="text-xs font-bold text-brand-red uppercase tracking-wider">Owner &amp; Founder</p>
                             </div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <div class="w-8 h-8 rounded-lg bg-brand-redLight flex items-center justify-center text-brand-red shrink-0 mt-1">
-                                <i class="fa-solid fa-check text-sm"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-brand-dark text-base">Dedicated On-Site Project Manager</h4>
-                                <p class="text-xs text-brand-muted">Daily progress photos, direct line of communication, and clean work sites.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <div class="w-8 h-8 rounded-lg bg-brand-redLight flex items-center justify-center text-brand-red shrink-0 mt-1">
-                                <i class="fa-solid fa-check text-sm"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-brand-dark text-base">Fully Licensed & Comprehensive Warranty</h4>
-                                <p class="text-xs text-brand-muted">Backed by a 10-year structural warranty on all custom new builds.</p>
-                            </div>
+                            <span class="text-xs font-semibold text-brand-muted">Total Remodeling</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Stats Counter Grid -->
-                <div class="grid grid-cols-1 gap-6">
-                    <div class="light-card p-8 rounded-2xl text-center border border-brand-border">
-                        <div class="text-brand-red font-heading font-black text-4xl sm:text-5xl mb-2 counter" data-target="250">0</div>
-                        <div class="text-xs font-bold text-brand-dark uppercase tracking-wider">Completed Builds</div>
+                <!-- Right Story & Stats Column -->
+                <div class="lg:col-span-7 reveal-item">
+                    <span class="text-brand-red font-extrabold text-xs tracking-widest uppercase block mb-2">About Us &amp; Our Mission</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark leading-tight mb-6">
+                        Built on Faith, Integrity, and Second Chances
+                    </h2>
+                    
+                    <p class="text-brand-body text-base leading-relaxed mb-5">
+                        Total Remodeling is led by owner <strong>Tony Wood</strong>, a man whose life was radically transformed by faith in the Lord Jesus and who seeks to give Him glory in everything he does.
+                    </p>
+                    
+                    <p class="text-brand-muted text-base leading-relaxed mb-8">
+                        Beyond delivering top-tier craftsmanship on every home and roof, Tony has a deep passion for mentoring men and women—teaching them how to work with their hands, earn an honest living, and break free from addiction and destructive lifestyles. Every project you entrust to us supports a mission of hard work, redemption, and rebuilding lives from the ground up.
+                    </p>
+
+                    <div class="space-y-4 mb-10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-lg bg-brand-redLight flex items-center justify-center text-brand-red shrink-0 mt-1">
+                                <i class="fa-solid fa-check text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark text-base">Christ-Centered Integrity</h4>
+                                <p class="text-xs text-brand-muted">Honest pricing, transparent communication, and treating every home as if it were our own.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-lg bg-brand-redLight flex items-center justify-center text-brand-red shrink-0 mt-1">
+                                <i class="fa-solid fa-check text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark text-base">Hands-On Mentorship &amp; Trade Skills</h4>
+                                <p class="text-xs text-brand-muted">Equipping men and women with real-world construction skills and purpose for a fresh start.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-lg bg-brand-redLight flex items-center justify-center text-brand-red shrink-0 mt-1">
+                                <i class="fa-solid fa-check text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark text-base">Guaranteed Cost &amp; Timeline</h4>
+                                <p class="text-xs text-brand-muted">Dedicated on-site leadership backed by a 10-year structural warranty on custom new builds.</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="light-card p-8 rounded-2xl text-center border border-brand-border">
-                        <div class="text-brand-dark font-heading font-black text-4xl sm:text-5xl mb-2 counter" data-target="10">0</div>
-                        <div class="text-xs font-bold text-brand-dark uppercase tracking-wider">Years Experience</div>
-                    </div>
-                    <div class="light-card p-8 rounded-2xl text-center border border-brand-border">
-                        <div class="text-brand-dark font-heading font-black text-4xl sm:text-5xl mb-2 counter" data-target="100">0</div>
-                        <div class="text-xs font-bold text-brand-dark uppercase tracking-wider">% Satisfaction</div>
+
+                    <!-- Compact Stats Row -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-brand-border">
+                        <div class="text-center sm:text-left">
+                            <div class="text-brand-red font-heading font-black text-2xl sm:text-4xl counter" data-target="250">0</div>
+                            <div class="text-[11px] font-bold text-brand-dark uppercase tracking-wider mt-1">Completed Builds</div>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <div class="text-brand-dark font-heading font-black text-2xl sm:text-4xl counter" data-target="10">0</div>
+                            <div class="text-[11px] font-bold text-brand-dark uppercase tracking-wider mt-1">Years Experience</div>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <div class="text-brand-dark font-heading font-black text-2xl sm:text-4xl counter" data-target="100">0</div>
+                            <div class="text-[11px] font-bold text-brand-dark uppercase tracking-wider mt-1">% Satisfaction</div>
+                        </div>
                     </div>
                 </div>
 
@@ -561,17 +596,107 @@
         </div>
     </section>
 
-    <!-- TESTIMONIALS SECTION -->
-    <section id="testimonials" class="py-24 bg-white relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-brand-red font-extrabold text-xs tracking-widest uppercase block mb-2">Client Reviews</span>
-                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark">What Homeowners Say</h2>
-            </div>
+    <!-- RAY DIVIDER: ABOUT (#FFFFFF) -> TESTIMONIALS (#F8F9FA) -->
+    <div class="ray-divider bg-white" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+            <polygon points="0,4 720,48 1440,4" fill="#F8F9FA" />
+            <polyline points="0,2 720,46 1440,2" fill="none" stroke="#DC2626" stroke-width="2.5" />
+        </svg>
+    </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Review 1 -->
-                <div class="light-card p-8 rounded-2xl flex flex-col justify-between border border-brand-border">
+    <!-- TESTIMONIALS SECTION (Slowly Scrolling Left to Right) -->
+    <section id="testimonials" class="py-24 bg-brand-lightBg relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-brand-red font-extrabold text-xs tracking-widest uppercase block mb-2">Client Reviews</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark">What Homeowners &amp; Partners Say</h2>
+                <div class="flex justify-center mt-4">
+                    <svg width="140" height="12" viewBox="0 0 140 12" fill="none">
+                        <path d="M0 10L70 2L140 10" stroke="#DC2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Continuous Left-to-Right Marquee -->
+        <div class="reviews-marquee-wrapper">
+            <div class="reviews-marquee-track gap-6 px-3">
+                
+                <!-- SET 1 OF REVIEWS -->
+                <!-- Review: Christian Mission Centers -->
+                <div class="w-[340px] sm:w-[420px] shrink-0 light-card p-7 rounded-2xl flex flex-col justify-between border border-brand-border">
+                    <div>
+                        <div class="text-brand-red flex gap-1 mb-4 text-xs">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-brand-charcoal text-sm leading-relaxed italic mb-6">
+                            "Total Remodeling did an amazing job on Christian Mission New Life Aftercare Apartments. The recent storm brought serious damage to the roof of our men's aftercare apartments I called Jacob with Total Remodeling explained to him about the importance of getting the roof fixed so the men in our program could have a safe place to stay and Jacob and his team jumped to action. Thank You Total Remodeling Thank You Freedom House God Bless."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-brand-border pt-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-redLight text-brand-red flex items-center justify-center font-bold text-xs shrink-0">
+                            CMC
+                        </div>
+                        <div>
+                            <h4 class="text-brand-dark font-bold text-sm">Christian Mission Centers</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review: David M -->
+                <div class="w-[340px] sm:w-[380px] shrink-0 light-card p-7 rounded-2xl flex flex-col justify-between border border-brand-border">
+                    <div>
+                        <div class="text-brand-red flex gap-1 mb-4 text-xs">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-brand-charcoal text-sm leading-relaxed italic mb-6">
+                            "They went above and beyond to help me with my remodeling needs"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-brand-border pt-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-redLight text-brand-red flex items-center justify-center font-bold text-sm shrink-0">
+                            DM
+                        </div>
+                        <div>
+                            <h4 class="text-brand-dark font-bold text-sm">David M</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review: Randall M -->
+                <div class="w-[340px] sm:w-[380px] shrink-0 light-card p-7 rounded-2xl flex flex-col justify-between border border-brand-border">
+                    <div>
+                        <div class="text-brand-red flex gap-1 mb-4 text-xs">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-brand-charcoal text-sm leading-relaxed italic mb-6">
+                            "High character contractors. Would recommend for any type job!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-brand-border pt-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-redLight text-brand-red flex items-center justify-center font-bold text-sm shrink-0">
+                            RM
+                        </div>
+                        <div>
+                            <h4 class="text-brand-dark font-bold text-sm">Randall M</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review: Linda E -->
+                <div class="w-[340px] sm:w-[380px] shrink-0 light-card p-7 rounded-2xl flex flex-col justify-between border border-brand-border">
                     <div>
                         <div class="text-brand-red flex gap-1 mb-4 text-xs">
                             <i class="fa-solid fa-star"></i>
@@ -585,7 +710,7 @@
                         </p>
                     </div>
                     <div class="flex items-center gap-4 border-t border-brand-border pt-4">
-                        <div class="w-10 h-10 rounded-full bg-brand-redLight text-brand-red flex items-center justify-center font-bold text-sm">
+                        <div class="w-10 h-10 rounded-full bg-brand-redLight text-brand-red flex items-center justify-center font-bold text-sm shrink-0">
                             LE
                         </div>
                         <div>
@@ -594,8 +719,8 @@
                     </div>
                 </div>
 
-                <!-- Review 2 -->
-                <div class="light-card p-8 rounded-2xl flex flex-col justify-between border border-brand-border">
+                <!-- Review: Justin H -->
+                <div class="w-[340px] sm:w-[380px] shrink-0 light-card p-7 rounded-2xl flex flex-col justify-between border border-brand-border">
                     <div>
                         <div class="text-brand-red flex gap-1 mb-4 text-xs">
                             <i class="fa-solid fa-star"></i>
@@ -609,7 +734,7 @@
                         </p>
                     </div>
                     <div class="flex items-center gap-4 border-t border-brand-border pt-4">
-                        <div class="w-10 h-10 rounded-full bg-brand-redLight text-brand-red flex items-center justify-center font-bold text-sm">
+                        <div class="w-10 h-10 rounded-full bg-brand-redLight text-brand-red flex items-center justify-center font-bold text-sm shrink-0">
                             JH
                         </div>
                         <div>
@@ -618,8 +743,8 @@
                     </div>
                 </div>
 
-                <!-- Review 3 -->
-                <div class="light-card p-8 rounded-2xl flex flex-col justify-between border border-brand-border">
+                <!-- Review: Kasey P -->
+                <div class="w-[340px] sm:w-[380px] shrink-0 light-card p-7 rounded-2xl flex flex-col justify-between border border-brand-border">
                     <div>
                         <div class="text-brand-red flex gap-1 mb-4 text-xs">
                             <i class="fa-solid fa-star"></i>
@@ -633,7 +758,7 @@
                         </p>
                     </div>
                     <div class="flex items-center gap-4 border-t border-brand-border pt-4">
-                        <div class="w-10 h-10 rounded-full bg-brand-redLight text-brand-red flex items-center justify-center font-bold text-sm">
+                        <div class="w-10 h-10 rounded-full bg-brand-redLight text-brand-red flex items-center justify-center font-bold text-sm shrink-0">
                             KP
                         </div>
                         <div>
@@ -641,15 +766,163 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- DUPLICATE SET FOR SEAMLESS INFINITE LOOP -->
+                <div class="w-[340px] sm:w-[420px] shrink-0 light-card p-7 rounded-2xl flex flex-col justify-between border border-brand-border" aria-hidden="true">
+                    <div>
+                        <div class="text-brand-red flex gap-1 mb-4 text-xs">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-brand-charcoal text-sm leading-relaxed italic mb-6">
+                            "Total Remodeling did an amazing job on Christian Mission New Life Aftercare Apartments. The recent storm brought serious damage to the roof of our men's aftercare apartments I called Jacob with Total Remodeling explained to him about the importance of getting the roof fixed so the men in our program could have a safe place to stay and Jacob and his team jumped to action. Thank You Total Remodeling Thank You Freedom House God Bless."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-brand-border pt-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-redLight text-brand-red flex items-center justify-center font-bold text-xs shrink-0">
+                            CMC
+                        </div>
+                        <div>
+                            <h4 class="text-brand-dark font-bold text-sm">Christian Mission Centers</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-[340px] sm:w-[380px] shrink-0 light-card p-7 rounded-2xl flex flex-col justify-between border border-brand-border" aria-hidden="true">
+                    <div>
+                        <div class="text-brand-red flex gap-1 mb-4 text-xs">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-brand-charcoal text-sm leading-relaxed italic mb-6">
+                            "They went above and beyond to help me with my remodeling needs"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-brand-border pt-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-redLight text-brand-red flex items-center justify-center font-bold text-sm shrink-0">
+                            DM
+                        </div>
+                        <div>
+                            <h4 class="text-brand-dark font-bold text-sm">David M</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-[340px] sm:w-[380px] shrink-0 light-card p-7 rounded-2xl flex flex-col justify-between border border-brand-border" aria-hidden="true">
+                    <div>
+                        <div class="text-brand-red flex gap-1 mb-4 text-xs">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-brand-charcoal text-sm leading-relaxed italic mb-6">
+                            "High character contractors. Would recommend for any type job!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-brand-border pt-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-redLight text-brand-red flex items-center justify-center font-bold text-sm shrink-0">
+                            RM
+                        </div>
+                        <div>
+                            <h4 class="text-brand-dark font-bold text-sm">Randall M</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-[340px] sm:w-[380px] shrink-0 light-card p-7 rounded-2xl flex flex-col justify-between border border-brand-border" aria-hidden="true">
+                    <div>
+                        <div class="text-brand-red flex gap-1 mb-4 text-xs">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-brand-charcoal text-sm leading-relaxed italic mb-6">
+                            "He put new floors in my living room, dining room and 3 bedrooms. The guys clean up behind themselves. Did an awesome job. They were so nice so much respect. I would recommend them. Great job guys. We are so happy with our beautiful floors."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-brand-border pt-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-redLight text-brand-red flex items-center justify-center font-bold text-sm shrink-0">
+                            LE
+                        </div>
+                        <div>
+                            <h4 class="text-brand-dark font-bold text-sm">Linda E</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-[340px] sm:w-[380px] shrink-0 light-card p-7 rounded-2xl flex flex-col justify-between border border-brand-border" aria-hidden="true">
+                    <div>
+                        <div class="text-brand-red flex gap-1 mb-4 text-xs">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-brand-charcoal text-sm leading-relaxed italic mb-6">
+                            "We had an awning with a metal roof built last summer and we have loved it so far! Great quality! Mr. Tony was very thorough and made sure to come fix a leak we had initially, himself!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-brand-border pt-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-redLight text-brand-red flex items-center justify-center font-bold text-sm shrink-0">
+                            JH
+                        </div>
+                        <div>
+                            <h4 class="text-brand-dark font-bold text-sm">Justin H</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-[340px] sm:w-[380px] shrink-0 light-card p-7 rounded-2xl flex flex-col justify-between border border-brand-border" aria-hidden="true">
+                    <div>
+                        <div class="text-brand-red flex gap-1 mb-4 text-xs">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-brand-charcoal text-sm leading-relaxed italic mb-6">
+                            "I would recommend them to anyone. They've been awesome to work with. Friendly and kind staff with great skills. Total Remodeling is the best!!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-brand-border pt-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-redLight text-brand-red flex items-center justify-center font-bold text-sm shrink-0">
+                            KP
+                        </div>
+                        <div>
+                            <h4 class="text-brand-dark font-bold text-sm">Kasey P</h4>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
 
+    <!-- RAY DIVIDER: TESTIMONIALS (#F8F9FA) -> PARTNER (#020617) -->
+    <div class="ray-divider bg-brand-lightBg" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+            <polygon points="0,48 720,4 1440,48" fill="#020617" />
+            <polyline points="0,46 720,2 1440,46" fill="none" stroke="#DC2626" stroke-width="2.5" />
+        </svg>
+    </div>
+
     <!-- PARTNER COMPANY SECTION -->
-    <section id="partner-roofing" class="py-24 relative border-t border-brand-border overflow-hidden">
+    <section id="partner-roofing" class="py-24 relative overflow-hidden">
         <!-- Background Image & Dark Overlay -->
         <div class="absolute inset-0 z-0">
-            <img src=".\images\totalroofinghouse.jpeg" alt="Total Roofing House Background" class="w-full h-full object-cover object-center" />
+            <img src="images/totalroofinghouse.jpeg" alt="Total Roofing House Background" class="w-full h-full object-cover object-center" />
             <div class="absolute inset-0 bg-slate-950/75"></div>
         </div>
 
@@ -663,7 +936,7 @@
                 <div class="max-w-xl mx-auto">
                     <!-- Total Roofing Logo -->
                     <div class="mb-6 flex justify-center">
-                        <img src=".\images\totalroofing.png" alt="Total Roofing Logo" class="h-16 sm:h-20 w-auto object-contain" />
+                        <img src="images/totalroofing.png" alt="Total Roofing Logo" class="h-16 sm:h-20 w-auto object-contain" />
                     </div>
 
                     <span class="text-xs font-bold text-brand-red uppercase tracking-wider mb-2 block">Sister Company</span>
@@ -678,142 +951,109 @@
             </div>
         </div>
     </section>
-    
-    <!-- FAQ SECTION -->
-    <!-- Removing This Section for now
-    <section id="faq" class="py-24 bg-brand-lightBg relative border-t border-brand-border">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark">Frequently Asked Questions</h2>
-            </div>
 
-            <div class="space-y-4">
-                <!-- FAQ Item 1 
-                <div class="light-card rounded-2xl border border-brand-border overflow-hidden">
-                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left font-heading font-bold text-brand-dark flex justify-between items-center hover:text-brand-red transition-colors">
-                        <span>How long does a typical custom home build take?</span>
-                        <i class="fa-solid fa-chevron-down text-xs text-brand-muted transition-transform"></i>
-                    </button>
-                    <div class="hidden px-6 pb-6 text-sm text-brand-muted leading-relaxed">
-                        A typical custom home build ranges from 8 to 14 months depending on square footage, architectural complexity, permitting approvals, and site topography. We provide a detailed project schedule prior to groundbreaking.
-                    </div>
-                </div>
+    <!-- RAY DIVIDER: PARTNER (#020617) -> CONTACT (#FFFFFF) -->
+    <div class="ray-divider bg-slate-950" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+            <polygon points="0,4 720,48 1440,4" fill="#FFFFFF" />
+            <polyline points="0,2 720,46 1440,2" fill="none" stroke="#DC2626" stroke-width="2.5" />
+        </svg>
+    </div>
 
-                <!-- FAQ Item 2 
-                <div class="light-card rounded-2xl border border-brand-border overflow-hidden">
-                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left font-heading font-bold text-brand-dark flex justify-between items-center hover:text-brand-red transition-colors">
-                        <span>Do you assist with architectural plans and permits?</span>
-                        <i class="fa-solid fa-chevron-down text-xs text-brand-muted transition-transform"></i>
-                    </button>
-                    <div class="hidden px-6 pb-6 text-sm text-brand-muted leading-relaxed">
-                        Yes! We offer complete design-build services. Our team handles everything from initial architectural blueprints and engineering to securing city and county building permits.
-                    </div>
-                </div>
-
-                <!-- FAQ Item 3 
-                <div class="light-card rounded-2xl border border-brand-border overflow-hidden">
-                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left font-heading font-bold text-brand-dark flex justify-between items-center hover:text-brand-red transition-colors">
-                        <span>How are project payments structured?</span>
-                        <i class="fa-solid fa-chevron-down text-xs text-brand-muted transition-transform"></i>
-                    </button>
-                    <div class="hidden px-6 pb-6 text-sm text-brand-muted leading-relaxed">
-                        We work on a clear milestone-based draw schedule. Payments are tied directly to completed construction phases (e.g., foundation, framing, rough-ins, finishings) verified by your project manager.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    -->
-
-    <!-- CONTACT & LEAD CAPTURE FORM -->
+    <!-- CONTACT & LEAD CAPTURE SECTION (Redesigned Form & Contact Hub) -->
     <section id="contact" class="py-24 bg-white relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                 
-                <!-- Left Info Box -->
-                <div>
-                    <h2 class="font-heading text-3xl sm:text-5xl font-extrabold text-brand-dark mb-6">Let's Build Your Vision Together.</h2>
-                    <p class="text-brand-muted text-base leading-relaxed mb-8">
-                        Ready to begin your project or need an expert opinion? Fill out our form or call our office directly to schedule an in-person consultation with our master builders.
-                    </p>
+                <!-- Left Info & Contact Cards -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <span class="text-brand-red font-extrabold text-xs tracking-widest uppercase block mb-2">Get In Touch</span>
+                        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark mb-4">Let's Build Your Vision Together.</h2>
+                        <p class="text-brand-muted text-sm sm:text-base leading-relaxed">
+                            Ready to begin your project or need an expert opinion? Reach out directly by phone or send us a message below to schedule your consultation.
+                        </p>
+                    </div>
 
-                    <div class="space-y-6">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-2xl bg-brand-redLight border border-brand-red/20 flex items-center justify-center text-brand-red text-xl shrink-0">
+                    <!-- Direct Call Button Card -->
+                    <div class="bg-brand-redLight border border-brand-red/20 rounded-2xl p-6 text-center shadow-sm">
+                        <span class="text-xs font-bold text-brand-red uppercase tracking-wider block mb-1">Immediate Assistance</span>
+                        <h3 class="font-heading font-bold text-xl text-brand-dark mb-4">(334) 258-9975</h3>
+                        <a href="tel:13342589975" class="w-full bg-brand-red hover:bg-brand-redDark text-white py-3 px-6 rounded-xl font-heading font-bold text-xs uppercase tracking-wider transition-all red-shadow flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>Call Directly</span>
+                        </a>
+                    </div>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-center gap-4 light-card p-4 rounded-xl">
+                            <div class="w-10 h-10 rounded-xl bg-brand-redLight flex items-center justify-center text-brand-red text-base shrink-0">
                                 <i class="fa-solid fa-location-dot"></i>
                             </div>
                             <div>
-                                <h4 class="text-brand-dark font-bold text-sm">Main Office</h4>
+                                <h4 class="text-brand-dark font-bold text-xs">Main Office</h4>
                                 <p class="text-brand-muted text-xs">254 W Lawrence, Harris Hwy, Slocomb, AL 36375</p>
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-2xl bg-brand-redLight border border-brand-red/20 flex items-center justify-center text-brand-red text-xl shrink-0">
-                                <i class="fa-solid fa-phone"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-brand-dark font-bold text-sm">Direct Line</h4>
-                                <p class="text-brand-muted text-xs">(334) 258-9975 / Mon - Fri 7:30AM - 4:30PM</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-2xl bg-brand-redLight border border-brand-red/20 flex items-center justify-center text-brand-red text-xl shrink-0">
+                        <div class="flex items-center gap-4 light-card p-4 rounded-xl">
+                            <div class="w-10 h-10 rounded-xl bg-brand-redLight flex items-center justify-center text-brand-red text-base shrink-0">
                                 <i class="fa-solid fa-envelope"></i>
                             </div>
                             <div>
-                                <h4 class="text-brand-dark font-bold text-sm">Inquiries Email</h4>
+                                <h4 class="text-brand-dark font-bold text-xs">Inquiries Email</h4>
                                 <p class="text-brand-muted text-xs">totalremodelingal@gmail.com</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Form Box -->
-                <div class="light-card p-8 sm:p-10 rounded-3xl border border-brand-border shadow-xl">
-                    <form id="quote-form" onsubmit="handleQuoteSubmit(event)" class="space-y-5">
-                        <h3 class="font-heading font-bold text-2xl text-brand-dark mb-2">Request A Free Consultation</h3>
+                <!-- Right Redesigned Form Box (Links to device email client) -->
+                <div class="lg:col-span-7 light-card p-8 sm:p-10 rounded-3xl border border-brand-border shadow-xl bg-white">
+                    <form id="quote-form" onsubmit="handleDeviceEmailSubmit(event)" class="space-y-5">
+                        <div>
+                            <span class="text-xs font-bold text-brand-red uppercase tracking-wider block mb-1">Quick Consultation</span>
+                            <h3 class="font-heading font-bold text-2xl text-brand-dark">Send Us A Message</h3>
+                        </div>
                         
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-bold text-brand-dark mb-1">Full Name *</label>
-                                <input type="text" required placeholder="John Doe" class="w-full bg-brand-lightBg border border-brand-border rounded-xl px-4 py-3 text-brand-dark text-sm focus:outline-none focus:border-brand-red">
+                                <input type="text" id="form-name" required placeholder="John Doe" class="w-full bg-brand-lightBg border border-brand-border rounded-xl px-4 py-3 text-brand-dark text-sm focus:outline-none focus:border-brand-red">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-brand-dark mb-1">Phone Number *</label>
-                                <input type="tel" required placeholder="(555) 000-0000" class="w-full bg-brand-lightBg border border-brand-border rounded-xl px-4 py-3 text-brand-dark text-sm focus:outline-none focus:border-brand-red">
+                                <input type="tel" id="form-phone" required placeholder="(555) 000-0000" class="w-full bg-brand-lightBg border border-brand-border rounded-xl px-4 py-3 text-brand-dark text-sm focus:outline-none focus:border-brand-red">
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-bold text-brand-dark mb-1">Email Address *</label>
-                                <input type="email" required placeholder="john@example.com" class="w-full bg-brand-lightBg border border-brand-border rounded-xl px-4 py-3 text-brand-dark text-sm focus:outline-none focus:border-brand-red">
+                                <input type="email" id="form-email" required placeholder="john@example.com" class="w-full bg-brand-lightBg border border-brand-border rounded-xl px-4 py-3 text-brand-dark text-sm focus:outline-none focus:border-brand-red">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-brand-dark mb-1">Service Type *</label>
                                 <select id="form-service" class="w-full bg-brand-lightBg border border-brand-border text-brand-dark text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-brand-red">
                                     <option value="Custom New Home Build">Custom New Home Build</option>
                                     <option value="Full Home Remodeling">Full Home Remodeling</option>
-                                    <option value="Kitchen & Bath Renovation">Kitchen & Bath Renovation</option>
-                                    <option value="Room Addition / Commercial">Room Addition / Commercial</option>
+                                    <option value="Kitchen & Bath Renovation">Kitchen &amp; Bath</option>
+                                    <option value="All Roofing">All Roofing</option>
+                                    <option value="Drywall & Tile">Drywall &amp; Tile</option>
+                                    <option value="Flooring">Flooring</option>
+                                    <option value="And Everything In Between">And Everything In Between</option>
                                 </select>
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-brand-dark mb-1">Estimated Budget Scope</label>
-                            <input type="text" id="form-budget" placeholder="e.g. $250,000 - $500,000" class="w-full bg-brand-lightBg border border-brand-border rounded-xl px-4 py-3 text-brand-dark text-sm focus:outline-none focus:border-brand-red">
+                            <label class="block text-xs font-bold text-brand-dark mb-1">Project Details / Message *</label>
+                            <textarea id="form-message" rows="4" required placeholder="Describe your project location, target timeline, and vision..." class="w-full bg-brand-lightBg border border-brand-border rounded-xl px-4 py-3 text-brand-dark text-sm focus:outline-none focus:border-brand-red"></textarea>
                         </div>
 
-                        <div>
-                            <label class="block text-xs font-bold text-brand-dark mb-1">Project Details / Message</label>
-                            <textarea id="form-message" rows="4" placeholder="Describe your project location, target timeline, and vision..." class="w-full bg-brand-lightBg border border-brand-border rounded-xl px-4 py-3 text-brand-dark text-sm focus:outline-none focus:border-brand-red"></textarea>
-                        </div>
-
-                        <button type="submit" class="w-full bg-brand-red hover:bg-brand-redDark text-white font-heading font-bold py-4 rounded-xl text-xs uppercase tracking-wider transition-all red-shadow hover:scale-102">
-                            SUBMIT CONSULTATION REQUEST
+                        <button type="submit" class="w-full bg-brand-red hover:bg-brand-redDark text-white font-heading font-bold py-4 rounded-xl text-xs uppercase tracking-wider transition-all red-shadow hover:scale-102 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Send Email Inquiry</span>
                         </button>
                         
                         <div id="form-feedback" class="hidden text-center text-xs font-bold text-emerald-600 mt-2 bg-emerald-50 py-2.5 rounded-lg border border-emerald-200"></div>
@@ -824,6 +1064,14 @@
         </div>
     </section>
 
+    <!-- RAY DIVIDER: CONTACT (#FFFFFF) -> FOOTER (#111315) -->
+    <div class="ray-divider bg-white" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+            <polygon points="0,48 720,4 1440,48" fill="#111315" />
+            <polyline points="0,46 720,2 1440,46" fill="none" stroke="#DC2626" stroke-width="2.5" />
+        </svg>
+    </div>
+
     <!-- FOOTER -->
     <footer class="bg-brand-dark text-white py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -831,7 +1079,7 @@
                 <!-- Column 1 -->
                 <div class="space-y-4">
                     <a href="#" class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-brand-red rounded-lg flex items-center justify-center font-heading font-black text-xl text-white red-shadow group-hover:scale-105 transition-transform">
+                        <div class="w-10 h-10 bg-brand-red rounded-lg flex items-center justify-center font-heading font-black text-xl text-white red-shadow group-hover:scale-105 transition-transform overflow-hidden">
                             <img src="images/trlogo.JPG" alt="Total Remodeling Logo" class="w-full h-full object-cover">
                         </div>
                         <span class="font-heading font-black text-base text-white tracking-wider">TOTAL REMODELING</span>
@@ -845,9 +1093,9 @@
                 <div>
                     <h4 class="text-white font-bold text-sm mb-4">Quick Links</h4>
                     <ul class="space-y-2 text-xs text-gray-400">
-                        <li><a href="#about" class="hover:text-brand-red transition-colors">About Us</a></li>
                         <li><a href="#services" class="hover:text-brand-red transition-colors">Services Offered</a></li>
                         <li><a href="#portfolio" class="hover:text-brand-red transition-colors">Project Portfolio</a></li>
+                        <li><a href="#about" class="hover:text-brand-red transition-colors">About Us</a></li>
                     </ul>
                 </div>
 
@@ -883,7 +1131,7 @@
             </div>
 
             <div class="border-t border-gray-800 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-400 gap-4">
-                <p>&copy; <span id="year"></span> Total Remodeling & New Construction. All Rights Reserved.</p>
+                <p>&copy; <span id="year"></span> Total Remodeling &amp; New Construction. All Rights Reserved.</p>
                 <div class="flex gap-6">
                     <a href="#" class="hover:text-white">Privacy Policy</a>
                     <a href="#" class="hover:text-white">Terms of Service</a>
@@ -906,29 +1154,21 @@
             mobileMenu.classList.toggle('hidden');
         });
 
-        // Portfolio Category Filter Logic
-        const filterBtns = document.querySelectorAll('.portfolio-filter-btn');
-        const portfolioItems = document.querySelectorAll('.portfolio-item');
-
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => {
-                    b.classList.remove('active', 'bg-brand-red', 'text-white');
-                    b.classList.add('bg-white', 'text-brand-charcoal');
-                });
-                btn.classList.add('active', 'bg-brand-red', 'text-white');
-                btn.classList.remove('bg-white', 'text-brand-charcoal');
-
-                const filter = btn.getAttribute('data-filter');
-
-                portfolioItems.forEach(item => {
-                    if (filter === 'all' || item.classList.contains(filter)) {
-                        item.style.display = 'block';
-                    } else {
-                        item.style.display = 'none';
-                    }
-                });
+        // Scroll Reveal Fade-In Observer (Services, Portfolio Showcase & About)
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
             });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        document.querySelectorAll('.reveal-item').forEach(el => {
+            revealObserver.observe(el);
         });
 
         // Lightbox Modal Logic
@@ -945,20 +1185,6 @@
             const lightbox = document.getElementById('lightbox');
             lightbox.classList.add('hidden');
             lightbox.classList.remove('flex');
-        }
-
-        // Accordion FAQ Toggle
-        function toggleFaq(btn) {
-            const content = btn.nextElementSibling;
-            const icon = btn.querySelector('i');
-            
-            if (content.classList.contains('hidden')) {
-                content.classList.remove('hidden');
-                icon.classList.add('rotate-180');
-            } else {
-                content.classList.add('hidden');
-                icon.classList.remove('rotate-180');
-            }
         }
 
         // Stats Counter Animation
@@ -990,45 +1216,7 @@
             }
         });
 
-        // Budget Calculator Logic
-        let selectedRate = 250;
-        const sqftSlider = document.getElementById('sqft-slider');
-        const sqftValueDisplay = document.getElementById('sqft-value');
-        const calcFinishSelect = document.getElementById('calc-finish');
-        const estimatePriceDisplay = document.getElementById('estimate-price');
-        const calcTypeBtns = document.querySelectorAll('.calc-type-btn');
-
-        calcTypeBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                calcTypeBtns.forEach(b => {
-                    b.classList.remove('active', 'bg-brand-red', 'text-white');
-                    b.classList.add('bg-white', 'text-brand-charcoal');
-                });
-                btn.classList.add('active', 'bg-brand-red', 'text-white');
-                btn.classList.remove('bg-white', 'text-brand-charcoal');
-
-                selectedRate = parseFloat(btn.getAttribute('data-rate'));
-                calculateBudget();
-            });
-        });
-
-        function calculateBudget() {
-            const sqft = parseInt(sqftSlider.value);
-            const finishMultiplier = parseFloat(calcFinishSelect.value);
-            
-            sqftValueDisplay.textContent = sqft.toLocaleString();
-
-            const baseCost = sqft * selectedRate * finishMultiplier;
-            const lowCost = Math.round(baseCost * 0.9);
-            const highCost = Math.round(baseCost * 1.15);
-
-            estimatePriceDisplay.textContent = `$${lowCost.toLocaleString()} - $${highCost.toLocaleString()}`;
-        }
-
-        sqftSlider.addEventListener('input', calculateBudget);
-        calcFinishSelect.addEventListener('change', calculateBudget);
-
-        // Pre-fill Service from Service Cards
+        // Pre-fill Service from Service Cards or external clicks
         function prefillService(serviceName) {
             const serviceSelect = document.getElementById('form-service');
             if (serviceSelect) {
@@ -1036,28 +1224,26 @@
             }
         }
 
-        // Lock in Estimate and scroll to quote form
-        function applyEstimateToQuote() {
-            const currentEstimate = estimatePriceDisplay.textContent;
-            const sqft = sqftSlider.value;
-            
-            document.getElementById('form-budget').value = `${currentEstimate} (~${sqft} sq ft)`;
-            document.getElementById('form-message').value = `I calculated an estimate for roughly ${sqft} sq ft and would like an official consultation based on this range (${currentEstimate}).`;
-            
-            const contactSection = document.getElementById('contact');
-            contactSection.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        // Contact Form Submission Feedback
-        function handleQuoteSubmit(e) {
+        // Handle Form Submission via Device Email Client (mailto:)
+        function handleDeviceEmailSubmit(e) {
             e.preventDefault();
-            const feedback = document.getElementById('form-feedback');
-            feedback.textContent = "Thank you! Your quote request has been received. Our team will contact you within 24 hours.";
-            feedback.classList.remove('hidden');
-            document.getElementById('quote-form').reset();
-        }
+            const name = document.getElementById('form-name').value;
+            const phone = document.getElementById('form-phone').value;
+            const email = document.getElementById('form-email').value;
+            const service = document.getElementById('form-service').value;
+            const message = document.getElementById('form-message').value;
 
-        // Initial budget computation
-        calculateBudget();
+            const recipient = "totalremodelingal@gmail.com";
+            const subject = encodeURIComponent(`Consultation Request: ${service} - ${name}`);
+            const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nService Type: ${service}\n\nProject Details:\n${message}`);
+
+            // Trigger mail client
+            window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+
+            const feedback = document.getElementById('form-feedback');
+            feedback.textContent = "Opening your device email client with your consultation details prepared!";
+            feedback.classList.remove('hidden');
+        }
     </script>
 </body>
+</html>
