@@ -95,23 +95,26 @@
             width: 100%;
             overflow: hidden;
             line-height: 0;
-            margin-top: -1px;
+            margin-top: -2px;
+            margin-bottom: -2px;
+            z-index: 10;
+            pointer-events: none;
         }
 
         .ray-divider svg {
             position: relative;
             display: block;
             width: 100%;
-            height: 44px;
+            height: 48px;
         }
 
-        /* Left-to-Right Continuous Scrolling Reviews Marquee */
-        @keyframes scrollLeftToRight {
+        /* Continuous Scrolling Reviews Marquee */
+        @keyframes scrollReviews {
             0% {
-                transform: translateX(-50%);
+                transform: translateX(0%);
             }
             100% {
-                transform: translateX(0%);
+                transform: translateX(-50%);
             }
         }
 
@@ -125,7 +128,7 @@
         .reviews-marquee-track {
             display: flex;
             width: max-content;
-            animation: scrollLeftToRight 48s linear infinite;
+            animation: scrollReviews 48s linear infinite;
         }
 
         .reviews-marquee-track:hover {
@@ -247,19 +250,21 @@
                     </div>
                 </div>
 
-                <!-- Right Visual Card Showcase (Smaller border, centered badge, 2026 Custom Build, name "The Nelson Build") -->
+                <!-- Right Visual Card Showcase (Top downward-fading gradient overlay) -->
                 <div class="lg:col-span-5 relative">
                     <div class="relative mx-auto max-w-md lg:max-w-none">
                         <div class="relative rounded-2xl overflow-hidden light-card p-2 border border-brand-border">
-                            <img src="images/homebg.jpeg?auto=format&fit=crop&w=1000&q=80" 
-                                 alt="Featured Build" 
-                                 class="w-full h-80 sm:h-[380px] object-cover rounded-xl"
-                                 onerror="this.src='images/homebg.jpeg'">
-                            
-                            <!-- Floating Info Badge -->
-                            <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md py-3 px-4 rounded-xl border border-brand-border shadow-md text-center">
-                                <span class="text-[11px] font-bold text-brand-red uppercase tracking-wider block mb-0.5">2026 Custom Build</span>
-                                <h3 class="font-heading font-bold text-sm text-brand-dark">The Nelson Build</h3>
+                            <div class="relative rounded-xl overflow-hidden">
+                                <img src="images/homebg.jpeg?auto=format&fit=crop&w=1000&q=80" 
+                                     alt="Featured Build" 
+                                     class="w-full h-80 sm:h-[380px] object-cover"
+                                     onerror="this.src='images/homebg.jpeg'">
+                                
+                                <!-- Top Downward-Fading Info Header -->
+                                <div class="absolute top-0 left-0 right-0 bg-gradient-to-b from-white via-white/90 to-transparent pt-4 pb-12 px-4 text-center">
+                                    <span class="text-[11px] font-extrabold text-brand-red uppercase tracking-widest block mb-0.5 drop-shadow-sm">2026 Custom Build</span>
+                                    <h3 class="font-heading font-extrabold text-base text-brand-dark">The Nelson Build</h3>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -272,12 +277,12 @@
     <!-- RAY DIVIDER: HERO (#F8F9FA) -> SERVICES (#FFFFFF) -->
     <div class="ray-divider bg-brand-lightBg" aria-hidden="true">
         <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
-            <polygon points="0,48 720,4 1440,48" fill="#FFFFFF" />
+            <polygon points="0,48 720,4 1440,48 1440,49 0,49" fill="#FFFFFF" />
             <polyline points="0,46 720,2 1440,46" fill="none" stroke="#DC2626" stroke-width="2.5" />
         </svg>
     </div>
 
-    <!-- SERVICES SECTION (Shrunk cards with red drop shadows) -->
+    <!-- SERVICES SECTION (Circular Cards with Red Drop Shadows) -->
     <section id="services" class="py-24 bg-white relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 reveal-item">
@@ -291,40 +296,40 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="flex flex-wrap justify-center gap-6 sm:gap-8 max-w-5xl mx-auto">
                 <!-- Service 1 -->
-                <div class="reveal-item light-card light-card-hover py-6 px-6 rounded-xl flex items-center justify-center text-center red-shadow" style="transition-delay: 0ms;">
-                    <h3 class="font-heading font-bold text-lg text-brand-dark">Custom New Builds</h3>
+                <div class="reveal-item light-card light-card-hover w-40 h-40 sm:w-48 sm:h-48 aspect-square p-5 rounded-full flex items-center justify-center text-center red-shadow" style="transition-delay: 0ms;">
+                    <h3 class="font-heading font-bold text-base sm:text-lg text-brand-dark leading-snug">Custom<br>New Builds</h3>
                 </div>
 
                 <!-- Service 2 -->
-                <div class="reveal-item light-card light-card-hover py-6 px-6 rounded-xl flex items-center justify-center text-center red-shadow" style="transition-delay: 80ms;">
-                    <h3 class="font-heading font-bold text-lg text-brand-dark">Full Home Remodeling</h3>
+                <div class="reveal-item light-card light-card-hover w-40 h-40 sm:w-48 sm:h-48 aspect-square p-5 rounded-full flex items-center justify-center text-center red-shadow" style="transition-delay: 80ms;">
+                    <h3 class="font-heading font-bold text-base sm:text-lg text-brand-dark leading-snug">Full Home<br>Remodeling</h3>
                 </div>
 
                 <!-- Service 3 -->
-                <div class="reveal-item light-card light-card-hover py-6 px-6 rounded-xl flex items-center justify-center text-center red-shadow" style="transition-delay: 160ms;">
-                    <h3 class="font-heading font-bold text-lg text-brand-dark">Kitchen &amp; Bath</h3>
+                <div class="reveal-item light-card light-card-hover w-40 h-40 sm:w-48 sm:h-48 aspect-square p-5 rounded-full flex items-center justify-center text-center red-shadow" style="transition-delay: 160ms;">
+                    <h3 class="font-heading font-bold text-base sm:text-lg text-brand-dark leading-snug">Kitchen<br>&amp; Bath</h3>
                 </div>
 
                 <!-- Service 4 -->
-                <div class="reveal-item light-card light-card-hover py-6 px-6 rounded-xl flex items-center justify-center text-center red-shadow" style="transition-delay: 240ms;">
-                    <h3 class="font-heading font-bold text-lg text-brand-dark">All Roofing</h3>
+                <div class="reveal-item light-card light-card-hover w-40 h-40 sm:w-48 sm:h-48 aspect-square p-5 rounded-full flex items-center justify-center text-center red-shadow" style="transition-delay: 240ms;">
+                    <h3 class="font-heading font-bold text-base sm:text-lg text-brand-dark leading-snug">All<br>Roofing</h3>
                 </div>
 
                 <!-- Service 5 -->
-                <div class="reveal-item light-card light-card-hover py-6 px-6 rounded-xl flex items-center justify-center text-center red-shadow" style="transition-delay: 320ms;">
-                    <h3 class="font-heading font-bold text-lg text-brand-dark">Drywall &amp; Tile</h3>
+                <div class="reveal-item light-card light-card-hover w-40 h-40 sm:w-48 sm:h-48 aspect-square p-5 rounded-full flex items-center justify-center text-center red-shadow" style="transition-delay: 320ms;">
+                    <h3 class="font-heading font-bold text-base sm:text-lg text-brand-dark leading-snug">Drywall<br>&amp; Tile</h3>
                 </div>
 
                 <!-- Service 6 -->
-                <div class="reveal-item light-card light-card-hover py-6 px-6 rounded-xl flex items-center justify-center text-center red-shadow" style="transition-delay: 400ms;">
-                    <h3 class="font-heading font-bold text-lg text-brand-dark">Flooring</h3>
+                <div class="reveal-item light-card light-card-hover w-40 h-40 sm:w-48 sm:h-48 aspect-square p-5 rounded-full flex items-center justify-center text-center red-shadow" style="transition-delay: 400ms;">
+                    <h3 class="font-heading font-bold text-base sm:text-lg text-brand-dark leading-snug">Flooring</h3>
                 </div>
 
-                <!-- Service 7 (Full Width) -->
-                <div class="reveal-item sm:col-span-2 lg:col-span-3 light-card light-card-hover py-6 px-6 rounded-xl flex items-center justify-center text-center bg-brand-lightBg/60 red-shadow" style="transition-delay: 480ms;">
-                    <h3 class="font-heading font-bold text-lg text-brand-dark">And Everything In Between</h3>
+                <!-- Service 7 -->
+                <div class="reveal-item light-card light-card-hover w-40 h-40 sm:w-48 sm:h-48 aspect-square p-5 rounded-full flex items-center justify-center text-center bg-brand-lightBg/70 red-shadow" style="transition-delay: 480ms;">
+                    <h3 class="font-heading font-bold text-sm sm:text-base text-brand-dark leading-snug">And Everything<br>In Between</h3>
                 </div>
             </div>
         </div>
@@ -333,7 +338,7 @@
     <!-- RAY DIVIDER: SERVICES (#FFFFFF) -> PORTFOLIO (#F8F9FA) -->
     <div class="ray-divider bg-white" aria-hidden="true">
         <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
-            <polygon points="0,4 720,48 1440,4" fill="#F8F9FA" />
+            <polygon points="0,4 720,48 1440,4 1440,49 0,49" fill="#F8F9FA" />
             <polyline points="0,2 720,46 1440,2" fill="none" stroke="#DC2626" stroke-width="2.5" />
         </svg>
     </div>
@@ -503,7 +508,7 @@
     <!-- RAY DIVIDER: PORTFOLIO (#F8F9FA) -> ABOUT (#FFFFFF) -->
     <div class="ray-divider bg-brand-lightBg" aria-hidden="true">
         <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
-            <polygon points="0,48 720,4 1440,48" fill="#FFFFFF" />
+            <polygon points="0,48 720,4 1440,48 1440,49 0,49" fill="#FFFFFF" />
             <polyline points="0,46 720,2 1440,46" fill="none" stroke="#DC2626" stroke-width="2.5" />
         </svg>
     </div>
@@ -546,32 +551,23 @@
                     </p>
 
                     <div class="space-y-4 mb-10">
-                        <div class="flex items-start gap-4">
-                            <div class="w-8 h-8 rounded-lg bg-brand-redLight flex items-center justify-center text-brand-red shrink-0 mt-1">
+                        <div class="flex items-center gap-4">
+                            <div class="w-8 h-8 rounded-lg bg-brand-redLight flex items-center justify-center text-brand-red shrink-0">
                                 <i class="fa-solid fa-check text-sm"></i>
                             </div>
-                            <div>
-                                <h4 class="font-bold text-brand-dark text-base">Christ-Centered Integrity</h4>
-                                <p class="text-xs text-brand-muted">Honest pricing, transparent communication, and treating every home as if it were our own.</p>
-                            </div>
+                            <h4 class="font-bold text-brand-dark text-base">Christ-Centered Integrity</h4>
                         </div>
-                        <div class="flex items-start gap-4">
-                            <div class="w-8 h-8 rounded-lg bg-brand-redLight flex items-center justify-center text-brand-red shrink-0 mt-1">
+                        <div class="flex items-center gap-4">
+                            <div class="w-8 h-8 rounded-lg bg-brand-redLight flex items-center justify-center text-brand-red shrink-0">
                                 <i class="fa-solid fa-check text-sm"></i>
                             </div>
-                            <div>
-                                <h4 class="font-bold text-brand-dark text-base">Hands-On Mentorship &amp; Trade Skills</h4>
-                                <p class="text-xs text-brand-muted">Equipping men and women with real-world construction skills and purpose for a fresh start.</p>
-                            </div>
+                            <h4 class="font-bold text-brand-dark text-base">Hands-On Mentorship &amp; Trade Skills</h4>
                         </div>
-                        <div class="flex items-start gap-4">
-                            <div class="w-8 h-8 rounded-lg bg-brand-redLight flex items-center justify-center text-brand-red shrink-0 mt-1">
+                        <div class="flex items-center gap-4">
+                            <div class="w-8 h-8 rounded-lg bg-brand-redLight flex items-center justify-center text-brand-red shrink-0">
                                 <i class="fa-solid fa-check text-sm"></i>
                             </div>
-                            <div>
-                                <h4 class="font-bold text-brand-dark text-base">Guaranteed Cost &amp; Timeline</h4>
-                                <p class="text-xs text-brand-muted">Dedicated on-site leadership backed by a 10-year structural warranty on custom new builds.</p>
-                            </div>
+                            <h4 class="font-bold text-brand-dark text-base">Master Craftsmanship &amp; Care</h4>
                         </div>
                     </div>
 
@@ -599,12 +595,12 @@
     <!-- RAY DIVIDER: ABOUT (#FFFFFF) -> TESTIMONIALS (#F8F9FA) -->
     <div class="ray-divider bg-white" aria-hidden="true">
         <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
-            <polygon points="0,4 720,48 1440,4" fill="#F8F9FA" />
+            <polygon points="0,4 720,48 1440,4 1440,49 0,49" fill="#F8F9FA" />
             <polyline points="0,2 720,46 1440,2" fill="none" stroke="#DC2626" stroke-width="2.5" />
         </svg>
     </div>
 
-    <!-- TESTIMONIALS SECTION (Slowly Scrolling Left to Right) -->
+    <!-- TESTIMONIALS SECTION -->
     <section id="testimonials" class="py-24 bg-brand-lightBg relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14">
             <div class="text-center max-w-3xl mx-auto">
@@ -910,16 +906,16 @@
         </div>
     </section>
 
-    <!-- RAY DIVIDER: TESTIMONIALS (#F8F9FA) -> PARTNER (#020617) -->
-    <div class="ray-divider bg-brand-lightBg" aria-hidden="true">
-        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
-            <polygon points="0,48 720,4 1440,48" fill="#020617" />
-            <polyline points="0,46 720,2 1440,46" fill="none" stroke="#DC2626" stroke-width="2.5" />
-        </svg>
-    </div>
+    <!-- PARTNER COMPANY SECTION (With Seamless Top & Bottom Photo-Overlay Ray Edges) -->
+    <section id="partner-roofing" class="pt-32 pb-32 relative overflow-hidden">
+        <!-- Top Ray Overlay: Seamless transition from Testimonials (#F8F9FA) onto photo -->
+        <div class="absolute top-0 left-0 right-0 z-20 pointer-events-none leading-none -mt-[2px]" aria-hidden="true">
+            <svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="block w-full h-12">
+                <polygon points="0,-1 1440,-1 1440,48 720,4 0,48" fill="#F8F9FA" />
+                <polyline points="0,46 720,2 1440,46" fill="none" stroke="#DC2626" stroke-width="2.5" />
+            </svg>
+        </div>
 
-    <!-- PARTNER COMPANY SECTION -->
-    <section id="partner-roofing" class="py-24 relative overflow-hidden">
         <!-- Background Image & Dark Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="images/totalroofinghouse.jpeg" alt="Total Roofing House Background" class="w-full h-full object-cover object-center" />
@@ -950,15 +946,15 @@
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- RAY DIVIDER: PARTNER (#020617) -> CONTACT (#FFFFFF) -->
-    <div class="ray-divider bg-slate-950" aria-hidden="true">
-        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
-            <polygon points="0,4 720,48 1440,4" fill="#FFFFFF" />
-            <polyline points="0,2 720,46 1440,2" fill="none" stroke="#DC2626" stroke-width="2.5" />
-        </svg>
-    </div>
+        <!-- Bottom Ray Overlay: Seamless transition from photo into Contact (#FFFFFF) -->
+        <div class="absolute bottom-0 left-0 right-0 z-20 pointer-events-none leading-none -mb-[2px]" aria-hidden="true">
+            <svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="block w-full h-12">
+                <polygon points="0,4 720,48 1440,4 1440,49 0,49" fill="#FFFFFF" />
+                <polyline points="0,2 720,46 1440,2" fill="none" stroke="#DC2626" stroke-width="2.5" />
+            </svg>
+        </div>
+    </section>
 
     <!-- CONTACT & LEAD CAPTURE SECTION (Redesigned Form & Contact Hub) -->
     <section id="contact" class="py-24 bg-white relative">
@@ -977,7 +973,7 @@
 
                     <!-- Direct Call Button Card -->
                     <div class="bg-brand-redLight border border-brand-red/20 rounded-2xl p-6 text-center shadow-sm">
-                        <span class="text-xs font-bold text-brand-red uppercase tracking-wider block mb-1">Immediate Assistance</span>
+                        <span class="text-xs font-bold text-brand-red uppercase tracking-wider block mb-1">Main Line</span>
                         <h3 class="font-heading font-bold text-xl text-brand-dark mb-4">(334) 258-9975</h3>
                         <a href="tel:13342589975" class="w-full bg-brand-red hover:bg-brand-redDark text-white py-3 px-6 rounded-xl font-heading font-bold text-xs uppercase tracking-wider transition-all red-shadow flex items-center justify-center gap-2">
                             <i class="fa-solid fa-phone"></i>
@@ -1067,7 +1063,7 @@
     <!-- RAY DIVIDER: CONTACT (#FFFFFF) -> FOOTER (#111315) -->
     <div class="ray-divider bg-white" aria-hidden="true">
         <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
-            <polygon points="0,48 720,4 1440,48" fill="#111315" />
+            <polygon points="0,48 720,4 1440,48 1440,49 0,49" fill="#111315" />
             <polyline points="0,46 720,2 1440,46" fill="none" stroke="#DC2626" stroke-width="2.5" />
         </svg>
     </div>
