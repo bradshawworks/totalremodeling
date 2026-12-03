@@ -152,6 +152,21 @@
         .reviews-marquee-track:hover {
             animation-play-state: paused;
         }
+
+        /* Subtle Architectural Blueprint Grid Pattern */
+        .blueprint-grid {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .blueprint-grid-light {
+            background-image: 
+                linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
     </style>
 </head>
 <body class="antialiased overflow-x-hidden selection:bg-brand-red selection:text-white">
@@ -924,12 +939,12 @@
         </div>
     </section>
 
-    <!-- PARTNER COMPANY SECTION (With Seamless Top & Bottom Photo-Overlay Ray Edges) -->
-    <section id="partner-roofing" class="pt-32 pb-32 relative overflow-hidden">
-        <!-- Top Ray Overlay: Seamless transition from Testimonials (#F8F9FA) onto photo -->
-        <div class="absolute top-0 left-0 right-0 z-20 pointer-events-none leading-none -mt-[2px]" aria-hidden="true">
-            <svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="block w-full h-12">
-                <polygon points="0,-1 1440,-1 1440,48 720,4 0,48" fill="#F8F9FA" />
+    <!-- PARTNER COMPANY SECTION (Integrated Top & Bottom Rays Over Photo) -->
+    <section id="partner-roofing" class="relative overflow-hidden bg-slate-950">
+        <!-- Top Ray Divider Integrated Directly Over Photo -->
+        <div class="ray-divider bg-transparent" aria-hidden="true">
+            <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+                <polygon points="0,0 1440,0 1440,48 720,4 0,48" fill="#F8F9FA" />
                 <polyline points="0,46 720,2 1440,46" fill="none" stroke="#DC2626" stroke-width="2.5" />
             </svg>
         </div>
@@ -940,7 +955,7 @@
             <div class="absolute inset-0 bg-slate-950/75"></div>
         </div>
 
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-20">
             <div class="text-center mb-16">
                 <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mb-4">Trusted Partner</h2>
                 <p class="text-slate-300 max-w-xl mx-auto text-sm sm:text-base">Looking for specialized roofing services? We proudly partner with industry professionals to cover all your structural needs from top to bottom.</p>
@@ -965,112 +980,180 @@
             </div>
         </div>
 
-        <!-- Bottom Ray Overlay: Seamless transition from photo into Contact (#FFFFFF) -->
-        <div class="absolute bottom-0 left-0 right-0 z-20 pointer-events-none leading-none -mb-[2px]" aria-hidden="true">
-            <svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="block w-full h-12">
+        <!-- Bottom Ray Divider Integrated Directly Over Photo -->
+        <div class="ray-divider bg-transparent" aria-hidden="true">
+            <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
                 <polygon points="0,4 720,48 1440,4 1440,49 0,49" fill="#FFFFFF" />
                 <polyline points="0,2 720,46 1440,2" fill="none" stroke="#DC2626" stroke-width="2.5" />
             </svg>
         </div>
     </section>
 
-    <!-- CONTACT & LEAD CAPTURE SECTION (Redesigned Form & Contact Hub) -->
-    <section id="contact" class="py-24 bg-white relative">
+    <!-- CONTACT & LEAD CAPTURE SECTION -->
+    <section id="contact" class="py-24 bg-white relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                
-                <!-- Left Info & Contact Cards -->
-                <div class="lg:col-span-5 space-y-8">
-                    <div>
-                        <span class="text-brand-red font-extrabold text-xs tracking-widest uppercase block mb-2">Get In Touch</span>
-                        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark mb-4">Let's Build Your Vision Together.</h2>
-                        <p class="text-brand-muted text-sm sm:text-base leading-relaxed">
-                            Ready to begin your project or need an expert opinion? Reach out directly by phone or send us a message below to schedule your consultation.
-                        </p>
-                    </div>
+            <!-- Centered Heading Block Above All Boxes -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark leading-tight mb-4">
+                    Let's Build Your Vision Together.
+                </h2>
+                <p class="text-brand-muted text-sm sm:text-base leading-relaxed">
+                    Ready to break ground or renovate your home? Call our main line directly or submit your project scope to schedule an on-site walkthrough.
+                </p>
+            </div>
 
-                    <!-- Direct Call Button Card -->
-                    <div class="bg-brand-redLight border border-brand-red/20 rounded-2xl p-6 text-center shadow-sm">
-                        <span class="text-xs font-bold text-brand-red uppercase tracking-wider block mb-1">Main Line</span>
-                        <h3 class="font-heading font-bold text-xl text-brand-dark mb-4">(334) 258-9975</h3>
-                        <a href="tel:13342589975" class="w-full bg-brand-red hover:bg-brand-redDark text-white py-3 px-6 rounded-xl font-heading font-bold text-xs uppercase tracking-wider transition-all red-shadow flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-phone"></i>
+            <!-- Two-Column Grid Below Centered Heading -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                
+                <!-- Left Column: Phone & Home Office Cards -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Architectural Dark Blueprint Phone Card -->
+                    <div class="relative bg-brand-dark blueprint-grid rounded-3xl p-7 sm:p-8 text-white shadow-xl border border-slate-800 overflow-hidden text-center">
+                        <!-- Top Red Architectural Accent Bar -->
+                        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-red via-red-500 to-brand-redDark"></div>
+                        <!-- Subtle Corner Drafting Brackets -->
+                        <div class="absolute top-4 right-4 w-5 h-5 border-t-2 border-r-2 border-brand-red/60 rounded-tr-sm pointer-events-none"></div>
+                        <div class="absolute bottom-4 left-4 w-5 h-5 border-b-2 border-l-2 border-white/15 rounded-bl-sm pointer-events-none"></div>
+
+                        <a href="tel:13342589975" class="block font-heading font-black text-3xl sm:text-4xl text-white tracking-tight hover:text-brand-red transition-colors mb-5">
+                            (334) 258-9975
+                        </a>
+
+                        <a href="tel:13342589975" class="w-full bg-brand-red hover:bg-brand-redDark text-white py-3.5 px-6 rounded-xl font-heading font-bold text-xs uppercase tracking-wider transition-all red-shadow hover:scale-[1.01] flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-phone-volume"></i>
                             <span>Call Directly</span>
                         </a>
                     </div>
 
-                    <div class="space-y-4 pt-2">
-                        <div class="flex items-center gap-4 light-card p-4 rounded-xl">
-                            <div class="w-10 h-10 rounded-xl bg-brand-redLight flex items-center justify-center text-brand-red text-base shrink-0">
-                                <i class="fa-solid fa-location-dot"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-brand-dark font-bold text-xs">Main Office</h4>
-                                <p class="text-brand-muted text-xs">254 W Lawrence, Harris Hwy, Slocomb, AL 36375</p>
-                            </div>
-                        </div>
+                    <!-- Home Office Address & Email Card -->
+                    <div class="relative bg-brand-lightBg blueprint-grid-light rounded-3xl border border-brand-border p-6 sm:p-7 shadow-sm">
+                        <!-- Corner Framing Accents -->
+                        <div class="absolute top-3 left-3 w-3.5 h-3.5 border-t-2 border-l-2 border-brand-red/50 pointer-events-none"></div>
+                        <div class="absolute bottom-3 right-3 w-3.5 h-3.5 border-b-2 border-r-2 border-brand-dark/20 pointer-events-none"></div>
 
-                        <div class="flex items-center gap-4 light-card p-4 rounded-xl">
-                            <div class="w-10 h-10 rounded-xl bg-brand-redLight flex items-center justify-center text-brand-red text-base shrink-0">
-                                <i class="fa-solid fa-envelope"></i>
+                        <h3 class="font-heading font-extrabold text-base text-brand-dark text-center pb-4 mb-5 border-b border-brand-border">
+                            Home Office
+                        </h3>
+
+                        <div class="space-y-5">
+                            <!-- Location Row with Directions Link -->
+                            <div class="flex items-start justify-between gap-4">
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-xl bg-white border border-brand-border flex items-center justify-center text-brand-red shrink-0 shadow-2xs mt-0.5">
+                                        <i class="fa-solid fa-location-dot text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-[11px] font-extrabold text-brand-muted uppercase tracking-wider block">Main Office</span>
+                                        <p class="text-brand-dark font-semibold text-sm leading-snug mt-0.5">
+                                            254 W Lawrence, Harris Hwy<br>
+                                            Slocomb, AL 36375
+                                        </p>
+                                    </div>
+                                </div>
+                                <a href="https://maps.google.com/?q=254+W+Lawrence+Harris+Hwy,+Slocomb,+AL+36375" 
+                                   target="_blank" 
+                                   rel="noopener noreferrer"
+                                   class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-brand-dark text-brand-dark hover:text-white border border-brand-border text-[11px] font-bold transition-colors shadow-2xs">
+                                    <span>Directions</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
                             </div>
-                            <div>
-                                <h4 class="text-brand-dark font-bold text-xs">Inquiries Email</h4>
-                                <p class="text-brand-muted text-xs">totalremodelingal@gmail.com</p>
+
+                            <!-- Direct Email Row with One-Click Copy -->
+                            <div class="pt-4 border-t border-brand-border/80">
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-xl bg-white border border-brand-border flex items-center justify-center text-brand-red shrink-0 shadow-2xs mt-0.5">
+                                        <i class="fa-solid fa-envelope-open-text text-sm"></i>
+                                    </div>
+                                    <div class="min-w-0 flex-1">
+                                        <span class="text-[11px] font-extrabold text-brand-muted uppercase tracking-wider block">Inquiries Email</span>
+                                        <a href="mailto:totalremodelingal@gmail.com" class="text-brand-dark hover:text-brand-red font-bold text-sm break-all transition-colors block mt-0.5">
+                                            totalremodelingal@gmail.com
+                                        </a>
+                                        <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                                            <button type="button" 
+                                                    id="copy-email-btn"
+                                                    onclick="copyContactEmail()"
+                                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-brand-redLight text-brand-charcoal hover:text-brand-red border border-brand-border text-[11px] font-bold transition-all cursor-pointer">
+                                                <i class="fa-regular fa-copy text-xs"></i>
+                                                <span id="copy-email-text">Copy Email</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Redesigned Form Box (Links to device email client) -->
-                <div class="lg:col-span-7 light-card p-8 sm:p-10 rounded-3xl border border-brand-border shadow-xl bg-white">
-                    <form id="quote-form" onsubmit="handleDeviceEmailSubmit(event)" class="space-y-5">
-                        <div>
-                            <span class="text-xs font-bold text-brand-red uppercase tracking-wider block mb-1">Quick Consultation</span>
-                            <h3 class="font-heading font-bold text-2xl text-brand-dark">Send Us A Message</h3>
+                <!-- Right Custom Architectural Contact Card (Simplified 4-Field Layout) -->
+                <div class="lg:col-span-7 relative bg-brand-lightBg/50 blueprint-grid-light rounded-3xl border border-brand-border shadow-xl overflow-hidden">
+                    <!-- Top Architectural Header Band -->
+                    <div class="bg-brand-dark blueprint-grid px-7 sm:px-10 py-6 border-b-4 border-brand-red relative overflow-hidden text-center">
+                        <div class="absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-brand-red/70 pointer-events-none"></div>
+                        <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-white tracking-tight">Start Your Project</h3>
+                    </div>
+
+                    <!-- Corner Drafting Bracket (Bottom Right) -->
+                    <div class="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-brand-red/40 pointer-events-none"></div>
+                    
+                    <form id="quote-form" onsubmit="handleDeviceEmailSubmit(event)" class="p-7 sm:p-10 space-y-6">
+                        <!-- Row 1: Full Name & Phone Number -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="group">
+                                <label for="form-name" class="block text-[11px] font-extrabold text-brand-charcoal uppercase tracking-widest mb-2">
+                                    Full Name *
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted group-focus-within:text-brand-red text-xs transition-colors pointer-events-none">
+                                        <i class="fa-solid fa-user"></i>
+                                    </span>
+                                    <input type="text" id="form-name" required placeholder="John Doe" class="w-full bg-white border border-brand-border border-b-2 border-b-brand-dark/30 rounded-xl pl-10 pr-4 py-3.5 text-brand-dark text-sm font-medium focus:outline-none focus:border-brand-red focus:border-b-brand-red transition-all shadow-2xs">
+                                </div>
+                            </div>
+
+                            <div class="group">
+                                <label for="form-phone" class="block text-[11px] font-extrabold text-brand-charcoal uppercase tracking-widest mb-2">
+                                    Phone Number *
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted group-focus-within:text-brand-red text-xs transition-colors pointer-events-none">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </span>
+                                    <input type="tel" id="form-phone" required placeholder="(334) 000-0000" class="w-full bg-white border border-brand-border border-b-2 border-b-brand-dark/30 rounded-xl pl-10 pr-4 py-3.5 text-brand-dark text-sm font-medium focus:outline-none focus:border-brand-red focus:border-b-brand-red transition-all shadow-2xs">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Email Address -->
+                        <div class="group">
+                            <label for="form-email" class="block text-[11px] font-extrabold text-brand-charcoal uppercase tracking-widest mb-2">
+                                Email Address *
+                            </label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted group-focus-within:text-brand-red text-xs transition-colors pointer-events-none">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </span>
+                                <input type="email" id="form-email" required placeholder="john@example.com" class="w-full bg-white border border-brand-border border-b-2 border-b-brand-dark/30 rounded-xl pl-10 pr-4 py-3.5 text-brand-dark text-sm font-medium focus:outline-none focus:border-brand-red focus:border-b-brand-red transition-all shadow-2xs">
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Project Description -->
+                        <div class="group">
+                            <label for="form-message" class="block text-[11px] font-extrabold text-brand-charcoal uppercase tracking-widest mb-2">
+                                Project Description *
+                            </label>
+                            <textarea id="form-message" rows="4" required placeholder="Tell us about your build, remodel, or repair project and where you're located..." class="w-full bg-white border border-brand-border border-b-2 border-b-brand-dark/30 rounded-xl px-4 py-3.5 text-brand-dark text-sm font-medium focus:outline-none focus:border-brand-red focus:border-b-brand-red transition-all shadow-2xs"></textarea>
+                        </div>
+
+                        <div class="pt-1">
+                            <button type="submit" class="w-full bg-brand-red hover:bg-brand-redDark text-white font-heading font-bold py-4 rounded-xl text-xs uppercase tracking-widest transition-all red-shadow hover:scale-[1.01] flex items-center justify-center gap-2.5 cursor-pointer">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Send Project Inquiry</span>
+                            </button>
                         </div>
                         
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-bold text-brand-dark mb-1">Full Name *</label>
-                                <input type="text" id="form-name" required placeholder="John Doe" class="w-full bg-brand-lightBg border border-brand-border rounded-xl px-4 py-3 text-brand-dark text-sm focus:outline-none focus:border-brand-red">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-brand-dark mb-1">Phone Number *</label>
-                                <input type="tel" id="form-phone" required placeholder="(555) 000-0000" class="w-full bg-brand-lightBg border border-brand-border rounded-xl px-4 py-3 text-brand-dark text-sm focus:outline-none focus:border-brand-red">
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-bold text-brand-dark mb-1">Email Address *</label>
-                                <input type="email" id="form-email" required placeholder="john@example.com" class="w-full bg-brand-lightBg border border-brand-border rounded-xl px-4 py-3 text-brand-dark text-sm focus:outline-none focus:border-brand-red">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-brand-dark mb-1">Service Type *</label>
-                                <select id="form-service" class="w-full bg-brand-lightBg border border-brand-border text-brand-dark text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-brand-red">
-                                    <option value="Custom New Home Build">Custom New Home Build</option>
-                                    <option value="Full Home Remodeling">Full Home Remodeling</option>
-                                    <option value="Kitchen & Bath Renovation">Kitchen &amp; Bath</option>
-                                    <option value="All Roofing">All Roofing</option>
-                                    <option value="Drywall & Tile">Drywall &amp; Tile</option>
-                                    <option value="Flooring">Flooring</option>
-                                    <option value="And Everything In Between">And Everything In Between</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-brand-dark mb-1">Project Details / Message *</label>
-                            <textarea id="form-message" rows="4" required placeholder="Describe your project location, target timeline, and vision..." class="w-full bg-brand-lightBg border border-brand-border rounded-xl px-4 py-3 text-brand-dark text-sm focus:outline-none focus:border-brand-red"></textarea>
-                        </div>
-
-                        <button type="submit" class="w-full bg-brand-red hover:bg-brand-redDark text-white font-heading font-bold py-4 rounded-xl text-xs uppercase tracking-wider transition-all red-shadow hover:scale-102 flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-paper-plane"></i>
-                            <span>Send Email Inquiry</span>
-                        </button>
-                        
-                        <div id="form-feedback" class="hidden text-center text-xs font-bold text-emerald-600 mt-2 bg-emerald-50 py-2.5 rounded-lg border border-emerald-200"></div>
+                        <div id="form-feedback" class="hidden text-center text-xs font-bold text-emerald-700 mt-2 bg-emerald-50 py-3 px-4 rounded-xl border border-emerald-200"></div>
                     </form>
                 </div>
 
@@ -1089,8 +1172,8 @@
     <!-- FOOTER -->
     <footer class="bg-brand-dark text-white py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-                <!-- Column 1 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <!-- Column 1: Brand -->
                 <div class="space-y-4">
                     <a href="#" class="flex items-center gap-3">
                         <div class="w-10 h-10 bg-brand-red rounded-lg flex items-center justify-center font-heading font-black text-xl text-white red-shadow group-hover:scale-105 transition-transform overflow-hidden">
@@ -1103,17 +1186,7 @@
                     </p>
                 </div>
 
-                <!-- Column 2 -->
-                <div>
-                    <h4 class="text-white font-bold text-sm mb-4">Quick Links</h4>
-                    <ul class="space-y-2 text-xs text-gray-400">
-                        <li><a href="#services" class="hover:text-brand-red transition-colors">Services Offered</a></li>
-                        <li><a href="#portfolio" class="hover:text-brand-red transition-colors">Project Portfolio</a></li>
-                        <li><a href="#about" class="hover:text-brand-red transition-colors">About Us</a></li>
-                    </ul>
-                </div>
-
-                <!-- Column 3 -->
+                <!-- Column 2: Hours of Operation -->
                 <div>
                     <h4 class="text-white font-bold text-sm mb-4">Hours of Operation</h4>
                     <ul class="space-y-2 text-xs text-gray-400">
@@ -1124,21 +1197,18 @@
                     </ul>
                 </div>
 
-                <!-- Column 4 -->
+                <!-- Column 3: Connect With Us -->
                 <div>
                     <h4 class="text-white font-bold text-sm mb-4">Connect With Us</h4>
                     <div class="flex gap-3">
-                        <a href="#" class="w-9 h-9 rounded-lg bg-brand-charcoal flex items-center justify-center text-gray-300 hover:text-brand-red hover:bg-white transition-all">
+                        <a href="https://www.facebook.com/totalremodelingal/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-brand-charcoal flex items-center justify-center text-gray-300 hover:text-brand-red hover:bg-white transition-all">
                             <i class="fa-brands fa-facebook-f text-sm"></i>
                         </a>
-                        <a href="#" class="w-9 h-9 rounded-lg bg-brand-charcoal flex items-center justify-center text-gray-300 hover:text-brand-red hover:bg-white transition-all">
+                        <a href="https://www.instagram.com/totalremodelingal/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-brand-charcoal flex items-center justify-center text-gray-300 hover:text-brand-red hover:bg-white transition-all">
                             <i class="fa-brands fa-instagram text-sm"></i>
                         </a>
-                        <a href="#" class="w-9 h-9 rounded-lg bg-brand-charcoal flex items-center justify-center text-gray-300 hover:text-brand-red hover:bg-white transition-all">
-                            <i class="fa-brands fa-houzz text-sm"></i>
-                        </a>
-                        <a href="#" class="w-9 h-9 rounded-lg bg-brand-charcoal flex items-center justify-center text-gray-300 hover:text-brand-red hover:bg-white transition-all">
-                            <i class="fa-brands fa-linkedin-in text-sm"></i>
+                        <a href="https://www.tiktok.com/@totalremodelingal" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-9 h-9 rounded-lg bg-brand-charcoal flex items-center justify-center text-gray-300 hover:text-brand-red hover:bg-white transition-all">
+                            <i class="fa-brands fa-tiktok text-sm"></i>
                         </a>
                     </div>
                 </div>
@@ -1146,11 +1216,7 @@
 
             <div class="border-t border-gray-800 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-400 gap-4">
                 <p>&copy; <span id="year"></span> Total Remodeling &amp; New Construction. All Rights Reserved.</p>
-                <div class="flex gap-6">
-                    <a href="#" class="hover:text-white">Privacy Policy</a>
-                    <a href="#" class="hover:text-white">Terms of Service</a>
-                    <a href="#" class="hover:text-white">Licensing Info</a>
-                </div>
+                <a href="https://bradshawworks.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Site by Bradshawworks.com</a>
             </div>
         </div>
     </footer>
@@ -1232,9 +1298,31 @@
 
         // Pre-fill Service from Service Cards or external clicks
         function prefillService(serviceName) {
-            const serviceSelect = document.getElementById('form-service');
-            if (serviceSelect) {
-                serviceSelect.value = serviceName;
+            const messageInput = document.getElementById('form-message');
+            if (messageInput && !messageInput.value) {
+                messageInput.value = `Interested in: ${serviceName}\n`;
+            }
+        }
+
+        // One-Click Copy Email Address with Visual Confirmation
+        function copyContactEmail() {
+            const emailAddress = 'totalremodelingal@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = emailAddress;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const copyText = document.getElementById('copy-email-text');
+            const copyBtn = document.getElementById('copy-email-btn');
+            if (copyText && copyBtn) {
+                copyText.textContent = 'Copied!';
+                copyBtn.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-300');
+                setTimeout(() => {
+                    copyText.textContent = 'Copy Email';
+                    copyBtn.classList.remove('bg-emerald-50', 'text-emerald-700', 'border-emerald-300');
+                }, 2200);
             }
         }
 
@@ -1244,18 +1332,17 @@
             const name = document.getElementById('form-name').value;
             const phone = document.getElementById('form-phone').value;
             const email = document.getElementById('form-email').value;
-            const service = document.getElementById('form-service').value;
             const message = document.getElementById('form-message').value;
 
             const recipient = "totalremodelingal@gmail.com";
-            const subject = encodeURIComponent(`Consultation Request: ${service} - ${name}`);
-            const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nService Type: ${service}\n\nProject Details:\n${message}`);
+            const subject = encodeURIComponent(`Project Inquiry - ${name}`);
+            const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nEmail: ${email}\n\nProject Description:\n${message}`);
 
             // Trigger mail client
             window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
 
             const feedback = document.getElementById('form-feedback');
-            feedback.textContent = "Opening your device email client with your consultation details prepared!";
+            feedback.textContent = "Opening your device email client with your project details prepared!";
             feedback.classList.remove('hidden');
         }
     </script>
